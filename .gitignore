@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Notebook
+.ipynb_checkpoints/
+
+# Large geospatial data and generated outputs (store externally if needed)
+*.tif
+*.tiff
+*.jp2
+*.zip
+*.gpkg
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+
+# Keep explicit data documentation and small tracked examples
+!data/**/README.md
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/

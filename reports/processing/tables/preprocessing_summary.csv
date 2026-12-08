@@ -1,0 +1,3 @@
+year,width,height,aoi_pixels,valid_pixels,excluded_pixels_inside_aoi,valid_percent_of_aoi,reflectance_path,scl_path,valid_mask_path,crs
+2017,1107,998,1099163,1015396,83767,92.37901930832825,data/processed/2017/sentinel2_2017_reflectance_aoi.tif,data/processed/2017/sentinel2_2017_scl_aoi.tif,data/processed/2017/sentinel2_2017_valid_mask.tif,EPSG:32749
+2026,1107,998,1099163,1038807,60356,94.50891269083839,data/processed/2026/sentinel2_2026_reflectance_aoi.tif,data/processed/2026/sentinel2_2026_scl_aoi.tif,data/processed/2026/sentinel2_2026_valid_mask.tif,EPSG:32749
