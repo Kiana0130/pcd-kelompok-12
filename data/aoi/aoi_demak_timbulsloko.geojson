@@ -1,0 +1,21 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "AOI Pesisir Timbulsloko - Sayung, Demak"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [[
+          [110.4600, -6.9400],
+          [110.5600, -6.9400],
+          [110.5600, -6.8500],
+          [110.4600, -6.8500],
+          [110.4600, -6.9400]
+        ]]
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+band_index,band_name,dtype,raster_grid_resolution_m,native_resolution_m,scale_metadata,offset_metadata,nodata
+1,B2,uint16,10 x 10,10,1.0,0.0,
+2,B3,uint16,10 x 10,10,1.0,0.0,
+3,B4,uint16,10 x 10,10,1.0,0.0,
+4,B8,uint16,10 x 10,10,1.0,0.0,
+5,B11,uint16,10 x 10,20,1.0,0.0,
+6,SCL,uint16,10 x 10,20,1.0,0.0,

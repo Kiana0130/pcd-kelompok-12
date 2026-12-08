@@ -1,41 +1,30 @@
-# === Python ===
+# Python
 __pycache__/
 *.py[cod]
+.pytest_cache/
 .venv/
 venv/
-*.egg-info/
+.env
+
+# Notebook
 .ipynb_checkpoints/
 
-# === Data citra  ===
-data/*
-!data/README.md
+# Large geospatial data and generated outputs (store externally if needed)
 *.tif
 *.tiff
 *.jp2
-*.img
-*.nc
 *.zip
-*.tar.gz
-*.rar
-
-# === Baseline & intermediate (dokumentasinya saja yang di-commit) ===
+*.gpkg
 *.shp
 *.shx
 *.dbf
 *.prj
-*.gpkg
+*.cpg
 
-# === Secrets ===
-.env
-*.key
-service_account*.json
-earthengine_key*.json
+# Keep explicit data documentation and small tracked examples
+!data/**/README.md
 
-# === OS & editor ===
+# OS/editor
 .DS_Store
-Thumbs.db
 .vscode/
 .idea/
-
-# === Outputs besar (PNG ilustrasi kecil boleh di-commit) ===
-outputs/*.mp4

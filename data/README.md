@@ -1,18 +1,20 @@
-# Folder Data (TIDAK di-commit ke Git)
+# Data Proyek
 
-Isi folder ini di-ignore oleh Git karena file citra berukuran besar. **Simpan semua data di folder Drive tim**, lalu setiap anggota mengunduh/sinkronkan ke struktur lokal yang sama:
+## Penempatan
 
-```
-data/
-├── raw/                  # citra mentah unduhan (Landsat/Sentinel-2 GeoTIFF)
-│   ├── landsat/          # mis. LC08_L2SP_119065_20160815_...
-│   └── sentinel2/        # mis. S2A_MSIL2A_20260710T...
-├── intermediate/         # hasil crop/mask/indeks (GeoTIFF olahan)
-└── baseline/             # titik/poligon label manual (GeoJSON/CSV)
-```
+- `raw/`: GeoTIFF Sentinel-2 sumber. File mentah tidak diedit.
+- `aoi/`: AOI resmi kelompok dalam GeoJSON.
+- `processed/`: raster hasil cropping dan quality masking; dapat dibuat ulang dari `raw/`.
+- `ground_truth/`: titik/poligon referensi independen untuk evaluasi tahap akhir.
 
-Aturan:
-1. Nama file scene mengikuti nama produk aslinya — jangan di-rename sembarangan.
-2. Setiap scene yang masuk `raw/` **wajib** dicatat di `docs/tabel_scene.md` (siapa yang unduh, kapan).
-3. Baseline 100–200 titik/poligon: simpan di `baseline/` (GeoJSON), dokumentasikan cara pembuatannya di `docs/baseline.md`.
-4. Tautan folder Drive tim: *[Drive](https://drive.google.com/drive/folders/19Z5n5ad4UBTn4HGypENv1LbVjq1oXRaw?usp=sharing)*
+## Data sumber saat ini
+
+- `raw/demak_s2_awal.tif`: Sentinel-2A, 27 Agustus 2017, 02:59:52 UTC.
+- `raw/demak_s2_2026.tif`: Sentinel-2B, 25 Agustus 2026, 02:59:49 UTC.
+- `aoi/aoi_demak_timbulsloko.geojson`: AOI yang digunakan seluruh tahap.
+
+Koleksi Earth Engine: `COPERNICUS/S2_SR_HARMONIZED`. Product ID dan metadata scene lengkap berada di `reports/scene_inventory.csv`.
+
+## Aturan
+
+Preview RGB hanya untuk inspeksi visual; bukan input analisis kuantitatif. Jangan mengubah file sumber secara in-place. Jika GeoTIFF disimpan di Google Drive, tuliskan tautan, nama file, checksum, dan langkah unduh di sini. Jangan menyimpan kredensial atau token.

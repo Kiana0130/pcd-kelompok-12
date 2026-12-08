@@ -1,63 +1,129 @@
-# Abrasi & Rob Pesisir Demak — Tubes PCD 2026
+# Analisis Abrasi dan Rob Pesisir Timbulsloko, Demak (2017–2026)
 
-Pipeline pengolahan citra penginderaan jauh untuk mengukur **kemunduran garis pantai dan kehilangan daratan di pesisir Demak (Sayung–Timbulsloko) antara 2016 dan 2026**.
+Repositori tugas besar **Pengolahan Citra Digital (PCD)** — Semester Gasal 2026/2027, Program Studi Informatika, Institut Teknologi Kalimantan.
 
-Tugas Besar mata kuliah **Pengolahan Citra Digital (PCD)**, Semester Gasal 2026/2027 — Informatika ITK.
+## Status proyek
 
-## Konteks
+Tahap 1–3 (akuisisi/inventarisasi, eksplorasi dataset, dan prapemrosesan) telah dikerjakan sebagai kontribusi Anggota 1. Tahap segmentasi, ekstraksi fitur, representasi, dan evaluasi masih menjadi pekerjaan lanjutan kelompok.
 
-Pada 7 Oktober 2026 pemerintah mengumumkan proyek tanggul laut pantura sepanjang 575 km akan dimulai dengan penanaman mangrove di Desa Timbulsloko, Demak (sumber: Katadata). Proyek ini menjawab pertanyaan terukur:
+## Tujuan penelitian
 
-> **Berapa meter garis pantai mundur antara 2016 dan 2026, dan berapa hektare daratan yang hilang?**
+Menganalisis perubahan garis pantai dan perubahan luas daratan di wilayah pesisir Desa Timbulsloko, Kecamatan Sayung, Kabupaten Demak, selama periode **27 Agustus 2017–25 Agustus 2026** menggunakan citra Sentinel-2.
 
-## Tim
+### Pertanyaan penelitian
 
-| Nama | NIM | Peran utama |
-|---|---|---|
-| *Aldy Tri Ramadhani* | *11241009* | Akuisisi data & dokumentasi scene |
-| *Ariel* | *11241015* | Pra-pemrosesan & segmentasi |
-| *Pandu Restu Adjie* | *11241073* | Ekstraksi fitur & analisis |
+1. Bagaimana perubahan posisi garis pantai pada AOI antara 27 Agustus 2017 dan 25 Agustus 2026?
+2. Berapa luas daratan yang terindikasi berubah menjadi perairan atau sebaliknya pada AOI?
+3. Bagaimana variasi perubahan tersebut secara spasial?
 
-*(peran hanya penanggung jawab utama — semua anggota mengerjakan pipeline bersama)*
+Perubahan batas air pada citra tidak otomatis berarti abrasi. Perbedaan pasang-surut, sedimentasi, musim, kondisi perairan, dan ketidakpastian ekstraksi garis pantai harus dibahas sebelum membuat klaim.
 
-## Struktur Repository
+## Data dan area studi
 
-| Path | Isi |
-|---|---|
-| `AGENTS.md` | Aturan main untuk AI coding agent — **baca dulu sebelum minta bantuan AI apa pun** |
-| `src/` | Kode pipeline (modul Python yang dipakai bersama) |
-| `notebooks/` | Notebook per tahap: eksplorasi → pra-pemrosesan → segmentasi → ekstraksi fitur → analisis |
-| `aoi/` | Batas AOI (GeoJSON) — wajib ada di repo sesuai brief |
-| `data/` | **Tidak di-commit.** Citra mentah & olahan disimpan di folder Drive tim |
-| `docs/` | Dokumentasi: tabel scene, panduan kerja tim (GETTING_STARTED) |
-| `outputs/` | Gambar/ilustrasi PNG untuk laporan (bukan untuk analisis) |
-| `planning/` | Rencana kerja 3 minggu |
+- AOI: `data/aoi/aoi_demak_timbulsloko.geojson`.
+- Citra awal: Sentinel-2A, 27 Agustus 2017, 02:59:52 UTC.
+- Citra akhir: Sentinel-2B, 25 Agustus 2026, 02:59:49 UTC.
+- Koleksi: `COPERNICUS/S2_SR_HARMONIZED`.
+- CRS raster: EPSG:32749.
+- Band: B2, B3, B4, B8, B11, SCL.
+- Grid ekspor: 10 m; resolusi native B11 dan SCL adalah 20 m.
+- Product ID, cloud cover scene, dan estimasi cloud percentage berbasis SCL dalam AOI dicatat pada `reports/scene_inventory.csv`.
 
-## Pipeline (ringkas)
+Cloud cover scene adalah metadata seluruh scene dan tidak sama dengan persentase awan di AOI. Kolom `cloud_percentage_aoi` pada inventaris dihitung dari kelas SCL 8–10 pada raster AOI; cloud shadow SCL kelas 3 dicatat terpisah. Kelas SCL 7 pada katalog Earth Engine dijelaskan sebagai *low probability cloud / unclassified*; persentasenya dicatat terpisah karena kelas tersebut ambigu.
 
-1. **Akuisisi** — Landsat 8/9 (USGS EarthExplorer) untuk deret 2016–2026, Sentinel-2 L2A (Copernicus) untuk detail 10 m
-2. **Pra-pemrosesan** — crop AOI, mask awan, konversi ke reflektans, penyamaan CRS
-3. **Segmentasi** — NDWI/MNDWI → thresholding (Otsu & ambang tetap, dibandingkan terhadap baseline manual) → morfologi
-4. **Ekstraksi fitur** — deteksi tepi → garis pantai sebagai kontur → representasi (chain code, deskriptor Fourier)
-5. **Analisis** — jarak antargaris pantai (m), selisih luas daratan (ha), laju kemunduran (m/tahun), diskusi pengaruh pasang surut
+## Pipeline wajib
 
-## Setup
+1. **Akuisisi citra** — AOI, scene, tanggal/jam UTC, produk, kanal, resolusi, CRS, dan sumber.
+2. **Eksplorasi dataset** — statistik kanal, histogram, komposit, kualitas piksel, dan perbandingan temporal.
+3. **Prapemrosesan** — cropping AOI, quality masking, konversi skala reflektansi, serta validasi grid.
+4. **Pemrosesan dan segmentasi** — indeks air dan minimal dua metode segmentasi pada AOI yang sama.
+5. **Ekstraksi fitur** — luas, keliling, bentuk, posisi, ukuran, atau fitur garis pantai.
+6. **Representasi dan deskripsi** — kontur/garis pantai, peta berlegenda dan berskala, serta tabel atribut dalam satuan fisik.
+7. **Analisis dan diskusi** — perubahan dalam meter/hektare, evaluasi terhadap ground truth, sumber galat, keterbatasan, dan kaitan dengan isu pesisir.
+
+Minimal dua algoritma inti harus diimplementasikan sendiri sesuai definisi pada brief dan dibandingkan dengan implementasi pustaka. ML/DL bersifat opsional dan dikerjakan hanya setelah tujuh tahap wajib lengkap.
+
+## Struktur repositori
+
+```text
+.
+├── data/
+│   ├── raw/              # GeoTIFF sumber (disimpan di luar Git jika besar)
+│   ├── aoi/              # AOI GeoJSON
+│   ├── processed/        # hasil prapemrosesan (dibuat ulang dari data raw)
+│   └── ground_truth/     # titik/poligon referensi independen
+├── logs/
+│   └── contribution.md
+├── notebooks/
+│   ├── 01_data_inventory.ipynb
+│   ├── 02_dataset_exploration.ipynb
+│   └── 03_preprocessing.ipynb
+├── reports/
+│   ├── eda/              # grafik dan tabel eksplorasi
+│   ├── processing/       # ringkasan preprocessing
+│   ├── scene_inventory.csv
+│   ├── proposal.md
+│   ├── progress.md
+│   └── final_report.md
+├── slides/
+├── src/                  # fungsi pipeline reusable
+├── tests/
+├── AGENTS.md
+├── requirements.txt
+└── requirements-earth-engine.txt
+```
+
+## Menyiapkan environment
+
+Disarankan menggunakan Python 3.11 atau lebih baru dan virtual environment.
 
 ```bash
 python -m venv .venv
-source .venv/bin/activate   # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
+source .venv/bin/activate       # Linux/macOS
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
 ```
 
-## Ketentuan Data (dari brief — WAJIB dipatuhi)
+Untuk menjalankan notebook akuisisi Google Earth Engine, instal dependensi opsional:
 
-- AOI maks ~20×20 km; batas AOI disimpan sebagai GeoJSON di `aoi/`
-- Minimal 2 waktu akuisisi (sebelum–sesudah / beda tahun)
-- Analisis memakai **nilai kanal asli (reflektans)**, bukan PNG/JPG 8-bit
-- Setiap scene didokumentasikan di `docs/tabel_scene.md`
-- Baseline evaluasi: 100–200 titik/poligon berlabel hasil interpretasi visual
+```bash
+python -m pip install -r requirements-earth-engine.txt
+```
 
-## Atribusi
+Pilih kernel `.venv/bin/python` atau kernel `Python (Demak PCD)` pada VS Code.
 
-- Sentinel: *"Contains modified Copernicus Sentinel data 2026"*
-- Landsat: *"Landsat imagery courtesy of the U.S. Geological Survey"*
+## Menjalankan notebook
+
+Jalankan berurutan:
+
+1. `01_data_inventory.ipynb` — inventaris metadata dan validasi awal.
+2. `02_dataset_exploration.ipynb` — EDA dan penyimpanan grafik/tabel.
+3. `03_preprocessing.ipynb` — cropping, reflektansi, quality mask, dan output siap segmentasi.
+
+Fungsi reusable berada di `src/`. Notebook berperan sebagai orkestrasi, visualisasi, dan interpretasi.
+
+## Penyimpanan data
+
+GeoTIFF sumber dan hasil pemrosesan tidak di-commit ke Git secara default karena ukuran dan sifatnya sebagai data turunan. Simpan file di Google Drive atau penyimpanan bersama kelompok. Cantumkan tautan akses, checksum, nama file, dan instruksi penempatan pada `data/README.md` dan `data/processed/README.md`.
+
+Jangan menghapus atau mengubah file sumber secara in-place. `data/processed/` harus dapat dibangun ulang dari `data/raw/` menggunakan notebook dan modul pada repositori.
+
+## Reprodusibilitas dan integritas akademik
+
+- Catat sumber, Product ID, tanggal/jam akuisisi, cloud cover, band, resolusi native dan grid ekspor, CRS, serta faktor skala.
+- Gunakan nilai raster, bukan preview PNG/JPG/WEBP, untuk analisis kuantitatif.
+- Jangan menyebut grid ekspor 10 m sebagai resolusi native B11/SCL.
+- Setiap gambar Sentinel mencantumkan atribusi yang sesuai, misalnya `Contains modified Copernicus Sentinel data 2017` atau `Contains modified Copernicus Sentinel data 2026`.
+- Sitasi berita, data kejadian, tutorial, kode, dan gagasan pihak lain.
+- Penggunaan AI wajib diungkapkan dalam laporan sesuai brief. Setiap anggota harus memahami kode yang dipresentasikan.
+- Ground truth harus independen dari hasil segmentasi yang dievaluasi.
+- Jangan menyimpulkan perubahan seluruhnya sebagai abrasi tanpa menguji pasang-surut, sedimentasi, dan faktor lain.
+
+## Pembagian kerja kelompok
+
+| Anggota | GitHub | Tanggung jawab |
+|---|---|---|
+| Anggota 1 (Orang 1) | TODO | Tahap 1–3: akuisisi/inventarisasi, eksplorasi dataset, prapemrosesan |
+| Anggota 2 (Orang 2) | TODO | Tahap 4–5: pemrosesan/segmentasi dan ekstraksi fitur |
+| Anggota 3 (Orang 3) | TODO | Tahap 6–7: representasi, analisis, evaluasi, dan diskusi |
+
