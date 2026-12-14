@@ -1,0 +1,2475 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 10,
+        "northing_m": 9242715.0,
+        "easting_2017_m": 446955.0,
+        "easting_2026_m": 446995.0,
+        "shift_east_m": 40.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5198982484832,
+            -6.850828174439057
+          ],
+          [
+            110.52026027340125,
+            -6.850828535969281
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 20,
+        "northing_m": 9242615.0,
+        "easting_2017_m": 446895.0,
+        "easting_2026_m": 446995.0,
+        "shift_east_m": 100.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5193543054001,
+            -6.851732201682094
+          ],
+          [
+            110.52025936936391,
+            -6.85173310613946
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 30,
+        "northing_m": 9242515.0,
+        "easting_2017_m": 446835.0,
+        "easting_2026_m": 446955.0,
+        "shift_east_m": 120.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51881036019208,
+            -6.85263622813265
+          ],
+          [
+            110.51989643892195,
+            -6.852637314648971
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 40,
+        "northing_m": 9242415.0,
+        "easting_2017_m": 446815.0,
+        "easting_2026_m": 446835.0,
+        "shift_east_m": 20.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51862843973537,
+            -6.853540616692837
+          ],
+          [
+            110.51880945318102,
+            -6.853540798041717
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 50,
+        "northing_m": 9242315.0,
+        "easting_2017_m": 446775.0,
+        "easting_2026_m": 446755.0,
+        "shift_east_m": -20.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51826550470149,
+            -6.854444823592945
+          ],
+          [
+            110.51808449092934,
+            -6.854444642015281
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 60,
+        "northing_m": 9242215.0,
+        "easting_2017_m": 446735.0,
+        "easting_2026_m": 446695.0,
+        "shift_east_m": -40.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5179025681996,
+            -6.85534903008939
+          ],
+          [
+            110.51754053999734,
+            -6.855348666544602
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 70,
+        "northing_m": 9242115.0,
+        "easting_2017_m": 446675.0,
+        "easting_2026_m": 446655.0,
+        "shift_east_m": -20.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51735861579438,
+            -6.856253054283116
+          ],
+          [
+            110.51717760136424,
+            -6.856252872315948
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 80,
+        "northing_m": 9242015.0,
+        "easting_2017_m": 446635.0,
+        "easting_2026_m": 446595.0,
+        "shift_east_m": -40.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51699567602417,
+            -6.857157259811203
+          ],
+          [
+            110.51663364650578,
+            -6.857156895487225
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 90,
+        "northing_m": 9241915.0,
+        "easting_2017_m": 446595.0,
+        "easting_2026_m": 446555.0,
+        "shift_east_m": -40.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5166327347851,
+            -6.85806146493525
+          ],
+          [
+            110.51627070460364,
+            -6.858061100289783
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 100,
+        "northing_m": 9241815.0,
+        "easting_2017_m": 446535.0,
+        "easting_2026_m": 446515.0,
+        "shift_east_m": -20.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51608877665217,
+            -6.858965487205757
+          ],
+          [
+            110.51590776123231,
+            -6.858965304688116
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 110,
+        "northing_m": 9241715.0,
+        "easting_2017_m": 446495.0,
+        "easting_2026_m": 446505.0,
+        "shift_east_m": 10.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51572583214302,
+            -6.859869691360568
+          ],
+          [
+            110.5158163400206,
+            -6.8598697826742
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 120,
+        "northing_m": 9241615.0,
+        "easting_2017_m": 446485.0,
+        "easting_2026_m": 446505.0,
+        "shift_east_m": 20.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51563441029818,
+            -6.860774169241926
+          ],
+          [
+            110.51581542639366,
+            -6.860774351910563
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 130,
+        "northing_m": 9241515.0,
+        "easting_2017_m": 446555.0,
+        "easting_2026_m": 446535.0,
+        "shift_east_m": -20.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51626705375759,
+            -6.861679377546407
+          ],
+          [
+            110.51608603730818,
+            -6.861679195024169
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 140,
+        "northing_m": 9241415.0,
+        "easting_2017_m": 446645.0,
+        "easting_2026_m": 446565.0,
+        "shift_east_m": -80.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51708071635855,
+            -6.862584767389459
+          ],
+          [
+            110.51635664913537,
+            -6.862584038022866
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 150,
+        "northing_m": 9241315.0,
+        "easting_2017_m": 446775.0,
+        "easting_2026_m": 446405.0,
+        "shift_east_m": -370.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51825641637969,
+            -6.863490519740925
+          ],
+          [
+            110.51490759922032,
+            -6.863487145024009
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 160,
+        "northing_m": 9241215.0,
+        "easting_2017_m": 446675.0,
+        "easting_2026_m": 446695.0,
+        "shift_east_m": 20.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51735041927908,
+            -6.86439417926642
+          ],
+          [
+            110.51753143678795,
+            -6.864394361383347
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 170,
+        "northing_m": 9241115.0,
+        "easting_2017_m": 446575.0,
+        "easting_2026_m": 446615.0,
+        "shift_east_m": 40.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51644441876104,
+            -6.865297836807775
+          ],
+          [
+            110.51680645441802,
+            -6.865298201704934
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 180,
+        "northing_m": 9241015.0,
+        "easting_2017_m": 446585.0,
+        "easting_2026_m": 446645.0,
+        "shift_east_m": 60.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51653401467367,
+            -6.8662024971862765
+          ],
+          [
+            110.51707706919935,
+            -6.866203044399818
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 190,
+        "northing_m": 9240915.0,
+        "easting_2017_m": 446555.0,
+        "easting_2026_m": 446615.0,
+        "shift_east_m": 60.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51626157379174,
+            -6.867106792406918
+          ],
+          [
+            110.51680462932083,
+            -6.8671073400007305
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 200,
+        "northing_m": 9240815.0,
+        "easting_2017_m": 446555.0,
+        "easting_2026_m": 446675.0,
+        "shift_east_m": 120.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5162606600328,
+            -6.868011361430764
+          ],
+          [
+            110.5173467731867,
+            -6.86801245614888
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 210,
+        "northing_m": 9240715.0,
+        "easting_2017_m": 446555.0,
+        "easting_2026_m": 446595.0,
+        "shift_east_m": 40.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51625974615062,
+            -6.868915930420434
+          ],
+          [
+            110.51662178453279,
+            -6.868916295648397
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 220,
+        "northing_m": 9240615.0,
+        "easting_2017_m": 446535.0,
+        "easting_2026_m": 446575.0,
+        "shift_east_m": 40.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51607781261953,
+            -6.869820316635123
+          ],
+          [
+            110.51643985167583,
+            -6.869820682048357
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 230,
+        "northing_m": 9240515.0,
+        "easting_2017_m": 446435.0,
+        "easting_2026_m": 446485.0,
+        "shift_east_m": 50.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51517179888421,
+            -6.8707239706811345
+          ],
+          [
+            110.5156243485011,
+            -6.8707244283203055
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 240,
+        "northing_m": 9240415.0,
+        "easting_2017_m": 446515.0,
+        "easting_2026_m": 446505.0,
+        "shift_east_m": -10.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51589496335,
+            -6.871629271537227
+          ],
+          [
+            110.5158044532494,
+            -6.871629180082708
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 250,
+        "northing_m": 9240315.0,
+        "easting_2017_m": 446315.0,
+        "easting_2026_m": 446465.0,
+        "shift_east_m": 150.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5140838430921,
+            -6.872532007759617
+          ],
+          [
+            110.51544149694466,
+            -6.872533382837246
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 260,
+        "northing_m": 9240215.0,
+        "easting_2017_m": 446235.0,
+        "easting_2026_m": 446355.0,
+        "shift_east_m": 120.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.513358841178,
+            -6.873435841240961
+          ],
+          [
+            110.51444496617209,
+            -6.873436943398599
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 270,
+        "northing_m": 9240115.0,
+        "easting_2017_m": 446235.0,
+        "easting_2026_m": 446135.0,
+        "shift_east_m": -100.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5133579210808,
+            -6.874340409635829
+          ],
+          [
+            110.5124528153443,
+            -6.874339489167887
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 280,
+        "northing_m": 9240015.0,
+        "easting_2017_m": 446185.0,
+        "easting_2026_m": 446055.0,
+        "shift_east_m": -130.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51290444712018,
+            -6.875244517915201
+          ],
+          [
+            110.5117278075429,
+            -6.875243319702627
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 290,
+        "northing_m": 9239915.0,
+        "easting_2017_m": 445935.0,
+        "easting_2026_m": 445925.0,
+        "shift_east_m": -10.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51064075340899,
+            -6.876146779053605
+          ],
+          [
+            110.51055024252477,
+            -6.876146686546138
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 300,
+        "northing_m": 9239815.0,
+        "easting_2017_m": 445815.0,
+        "easting_2026_m": 445855.0,
+        "shift_east_m": 40.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50955369522187,
+            -6.877050235612237
+          ],
+          [
+            110.50991573939608,
+            -6.877050606341374
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 310,
+        "northing_m": 9239715.0,
+        "easting_2017_m": 445795.0,
+        "easting_2026_m": 445835.0,
+        "shift_east_m": 40.0,
+        "zone": "Utara",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50937174501614,
+            -6.877954617863441
+          ],
+          [
+            110.50973378986518,
+            -6.877954988778685
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 320,
+        "northing_m": 9239615.0,
+        "easting_2017_m": 445985.0,
+        "easting_2026_m": 445865.0,
+        "shift_east_m": -120.0,
+        "zone": "Utara",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51109053322912,
+            -6.878860945190232
+          ],
+          [
+            110.51000439646255,
+            -6.878859834555787
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 330,
+        "northing_m": 9239515.0,
+        "easting_2017_m": 445795.0,
+        "easting_2026_m": 445855.0,
+        "shift_east_m": 60.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50936988838893,
+            -6.879763753197607
+          ],
+          [
+            110.50991295772484,
+            -6.879764309615486
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 340,
+        "northing_m": 9239415.0,
+        "easting_2017_m": 445825.0,
+        "easting_2026_m": 445865.0,
+        "shift_east_m": 40.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50964049506398,
+            -6.8806685991362295
+          ],
+          [
+            110.510002541983,
+            -6.880668969993761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 350,
+        "northing_m": 9239315.0,
+        "easting_2017_m": 445755.0,
+        "easting_2026_m": 445865.0,
+        "shift_east_m": 110.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50900598369249,
+            -6.88157251700872
+          ],
+          [
+            110.51000161455596,
+            -6.881573537661391
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 360,
+        "northing_m": 9239215.0,
+        "easting_2017_m": 445755.0,
+        "easting_2026_m": 445755.0,
+        "shift_east_m": 0.0,
+        "zone": "Tengah",
+        "direction": "tetap",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5090050542561,
+            -6.882477084506694
+          ],
+          [
+            110.5090050542561,
+            -6.882477084506694
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 370,
+        "northing_m": 9239115.0,
+        "easting_2017_m": 445705.0,
+        "easting_2026_m": 445715.0,
+        "shift_east_m": 10.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50855156354793,
+            -6.883381187229288
+          ],
+          [
+            110.50864207577476,
+            -6.883381280211765
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 380,
+        "northing_m": 9239015.0,
+        "easting_2017_m": 445755.0,
+        "easting_2026_m": 445715.0,
+        "shift_east_m": -40.0,
+        "zone": "Tengah",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50900319500802,
+            -6.884286219399889
+          ],
+          [
+            110.5086411454027,
+            -6.884285847591927
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 390,
+        "northing_m": 9238915.0,
+        "easting_2017_m": 445535.0,
+        "easting_2026_m": 445825.0,
+        "shift_east_m": 290.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50701098884466,
+            -6.885188738188478
+          ],
+          [
+            110.50963585325351,
+            -6.885191436885841
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 400,
+        "northing_m": 9238815.0,
+        "easting_2017_m": 445455.0,
+        "easting_2026_m": 445605.0,
+        "shift_east_m": 150.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50628595342462,
+            -6.886092558175328
+          ],
+          [
+            110.50764364420095,
+            -6.886093958093006
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 410,
+        "northing_m": 9238715.0,
+        "easting_2017_m": 445565.0,
+        "easting_2026_m": 445615.0,
+        "shift_east_m": 50.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50728065998051,
+            -6.886998152250661
+          ],
+          [
+            110.50773322446747,
+            -6.8869986184377385
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 420,
+        "northing_m": 9238615.0,
+        "easting_2017_m": 445575.0,
+        "easting_2026_m": 445735.0,
+        "shift_east_m": 160.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50737023960217,
+            -6.887902812592578
+          ],
+          [
+            110.50881844883416,
+            -6.887904302806815
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 430,
+        "northing_m": 9238515.0,
+        "easting_2017_m": 445395.0,
+        "easting_2026_m": 445685.0,
+        "shift_east_m": 290.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50574006811492,
+            -6.888805697670906
+          ],
+          [
+            110.50836495190225,
+            -6.888808404757929
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 440,
+        "northing_m": 9238415.0,
+        "easting_2017_m": 445375.0,
+        "easting_2026_m": 445455.0,
+        "shift_east_m": 80.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50555810473148,
+            -6.8897100771979
+          ],
+          [
+            110.50628221185019,
+            -6.889710825793579
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 450,
+        "northing_m": 9238315.0,
+        "easting_2017_m": 445215.0,
+        "easting_2026_m": 445205.0,
+        "shift_east_m": -10.0,
+        "zone": "Tengah",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50410895091133,
+            -6.890613143236331
+          ],
+          [
+            110.50401843737582,
+            -6.890613049298039
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 460,
+        "northing_m": 9238215.0,
+        "easting_2017_m": 445405.0,
+        "easting_2026_m": 445185.0,
+        "shift_east_m": -220.0,
+        "zone": "Tengah",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50582777163417,
+            -6.891519491529294
+          ],
+          [
+            110.50383646984287,
+            -6.891517427819206
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 470,
+        "northing_m": 9238115.0,
+        "easting_2017_m": 445505.0,
+        "easting_2026_m": 445475.0,
+        "shift_east_m": -30.0,
+        "zone": "Tengah",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50673197391183,
+            -6.892424993648284
+          ],
+          [
+            110.50646043217006,
+            -6.892424713199122
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 480,
+        "northing_m": 9238015.0,
+        "easting_2017_m": 445545.0,
+        "easting_2026_m": 445515.0,
+        "shift_east_m": -30.0,
+        "zone": "Tengah",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.507093095044,
+            -6.893329934167833
+          ],
+          [
+            110.50682155277237,
+            -6.893329653887322
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 490,
+        "northing_m": 9237915.0,
+        "easting_2017_m": 445275.0,
+        "easting_2026_m": 445545.0,
+        "shift_east_m": 270.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50464827570647,
+            -6.894231972544928
+          ],
+          [
+            110.50709216037727,
+            -6.894234500960932
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 500,
+        "northing_m": 9237815.0,
+        "easting_2017_m": 445395.0,
+        "easting_2026_m": 445455.0,
+        "shift_east_m": 60.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.505733509191,
+            -6.895137664402037
+          ],
+          [
+            110.50627659571462,
+            -6.89513822619228
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 510,
+        "northing_m": 9237715.0,
+        "easting_2017_m": 445395.0,
+        "easting_2026_m": 445535.0,
+        "shift_east_m": 140.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50573257169812,
+            -6.896042230940696
+          ],
+          [
+            110.5069997760603,
+            -6.896043540997398
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 520,
+        "northing_m": 9237615.0,
+        "easting_2017_m": 445425.0,
+        "easting_2026_m": 445695.0,
+        "shift_east_m": 270.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50600317836549,
+            -6.896947078491762
+          ],
+          [
+            110.50844707745036,
+            -6.89694960096292
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 530,
+        "northing_m": 9237515.0,
+        "easting_2017_m": 445445.0,
+        "easting_2026_m": 445615.0,
+        "shift_east_m": 170.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50618327100969,
+            -6.89785183230247
+          ],
+          [
+            110.50772202514047,
+            -6.897853421610521
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 540,
+        "northing_m": 9237415.0,
+        "easting_2017_m": 445275.0,
+        "easting_2026_m": 445555.0,
+        "shift_east_m": 280.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50464357731104,
+            -6.8987548043214915
+          ],
+          [
+            110.5071780002828,
+            -6.898757427878473
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 550,
+        "northing_m": 9237315.0,
+        "easting_2017_m": 444795.0,
+        "easting_2026_m": 445375.0,
+        "shift_east_m": 580.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5002979062196,
+            -6.8996548411420475
+          ],
+          [
+            110.50554778991886,
+            -6.899660309227389
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 560,
+        "northing_m": 9237215.0,
+        "easting_2017_m": 444715.0,
+        "easting_2026_m": 444905.0,
+        "shift_east_m": 190.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49957283486154,
+            -6.900558647909854
+          ],
+          [
+            110.50129262695012,
+            -6.900560448386498
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 570,
+        "northing_m": 9237115.0,
+        "easting_2017_m": 444775.0,
+        "easting_2026_m": 444915.0,
+        "shift_east_m": 140.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50011497815002,
+            -6.901463782710172
+          ],
+          [
+            110.50138219584082,
+            -6.901465108711367
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 580,
+        "northing_m": 9237015.0,
+        "easting_2017_m": 444705.0,
+        "easting_2026_m": 444915.0,
+        "shift_east_m": 210.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49948041916772,
+            -6.9023676838845365
+          ],
+          [
+            110.50138124921865,
+            -6.9023696744116405
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 590,
+        "northing_m": 9236915.0,
+        "easting_2017_m": 444615.0,
+        "easting_2026_m": 444835.0,
+        "shift_east_m": 220.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.4986648259847,
+            -6.903271393772674
+          ],
+          [
+            110.50065617529475,
+            -6.903273482574306
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 600,
+        "northing_m": 9236815.0,
+        "easting_2017_m": 444315.0,
+        "easting_2026_m": 444755.0,
+        "shift_east_m": 440.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49594839346118,
+            -6.904173096887121
+          ],
+          [
+            110.49993109857529,
+            -6.9041772894029085
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 610,
+        "northing_m": 9236715.0,
+        "easting_2017_m": 444425.0,
+        "easting_2026_m": 444465.0,
+        "shift_east_m": 40.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49694311408116,
+            -6.905078713114967
+          ],
+          [
+            110.49730517882399,
+            -6.905079094921625
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 620,
+        "northing_m": 9236615.0,
+        "easting_2017_m": 444545.0,
+        "easting_2026_m": 444705.0,
+        "shift_east_m": 160.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49802835487979,
+            -6.9059844228085865
+          ],
+          [
+            110.49947661697026,
+            -6.905985945288864
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 630,
+        "northing_m": 9236515.0,
+        "easting_2017_m": 444745.0,
+        "easting_2026_m": 444935.0,
+        "shift_east_m": 190.0,
+        "zone": "Tengah",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49983773236346,
+            -6.90689089053707
+          ],
+          [
+            110.50155754738353,
+            -6.906892691701823
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 640,
+        "northing_m": 9236415.0,
+        "easting_2017_m": 444805.0,
+        "easting_2026_m": 445185.0,
+        "shift_east_m": 380.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.5003798825177,
+            -6.907796025352416
+          ],
+          [
+            110.50381951984046,
+            -6.907799618035483
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 650,
+        "northing_m": 9236315.0,
+        "easting_2017_m": 444255.0,
+        "easting_2026_m": 445245.0,
+        "shift_east_m": 990.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49540050447368,
+            -6.908695346091694
+          ],
+          [
+            110.50436167880159,
+            -6.908704748904129
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 660,
+        "northing_m": 9236215.0,
+        "easting_2017_m": 443755.0,
+        "easting_2026_m": 445325.0,
+        "shift_east_m": 1570.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49087369603765,
+            -6.909595097128244
+          ],
+          [
+            110.50508487405816,
+            -6.909610067307251
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 670,
+        "northing_m": 9236115.0,
+        "easting_2017_m": 443455.0,
+        "easting_2026_m": 445385.0,
+        "shift_east_m": 1930.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48815721504343,
+            -6.910496751904445
+          ],
+          [
+            110.50562703734515,
+            -6.910515196986403
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 680,
+        "northing_m": 9236015.0,
+        "easting_2017_m": 443355.0,
+        "easting_2026_m": 445525.0,
+        "shift_east_m": 2170.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48725106947964,
+            -6.911400342126587
+          ],
+          [
+            110.50689334278924,
+            -6.91142107617479
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 690,
+        "northing_m": 9235915.0,
+        "easting_2017_m": 443295.0,
+        "easting_2026_m": 444085.0,
+        "shift_east_m": 790.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48670699011522,
+            -6.912304320596354
+          ],
+          [
+            110.49385786978867,
+            -6.912311971828452
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 700,
+        "northing_m": 9235815.0,
+        "easting_2017_m": 443255.0,
+        "easting_2026_m": 443815.0,
+        "shift_east_m": 560.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48634394375873,
+            -6.913208493516446
+          ],
+          [
+            110.49141293026535,
+            -6.913213932820337
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 710,
+        "northing_m": 9235715.0,
+        "easting_2017_m": 443215.0,
+        "easting_2026_m": 443855.0,
+        "shift_east_m": 640.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48598089591536,
+            -6.914112666023801
+          ],
+          [
+            110.49177403436686,
+            -6.91411888319212
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 720,
+        "northing_m": 9235615.0,
+        "easting_2017_m": 443335.0,
+        "easting_2026_m": 443845.0,
+        "shift_east_m": 510.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.4870661333677,
+            -6.915018400323091
+          ],
+          [
+            110.49168254971667,
+            -6.915023350457582
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 730,
+        "northing_m": 9235515.0,
+        "easting_2017_m": 442795.0,
+        "easting_2026_m": 442805.0,
+        "shift_east_m": 10.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48217718179411,
+            -6.9159176727108305
+          ],
+          [
+            110.48226769983042,
+            -6.915917771144412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 740,
+        "northing_m": 9235415.0,
+        "easting_2017_m": 442855.0,
+        "easting_2026_m": 443855.0,
+        "shift_east_m": 1000.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48271930590457,
+            -6.916822825578056
+          ],
+          [
+            110.49177113403195,
+            -6.91683257472771
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 750,
+        "northing_m": 9235315.0,
+        "easting_2017_m": 442935.0,
+        "easting_2026_m": 446235.0,
+        "shift_east_m": 3300.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48344246879147,
+            -6.917728174436011
+          ],
+          [
+            110.51331361059542,
+            -6.917759652279824
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 760,
+        "northing_m": 9235215.0,
+        "easting_2017_m": 445185.0,
+        "easting_2026_m": 446285.0,
+        "shift_east_m": 1100.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.50380819707958,
+            -6.918654405326949
+          ],
+          [
+            110.51376527940047,
+            -6.918664681577048
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 770,
+        "northing_m": 9235115.0,
+        "easting_2017_m": 446445.0,
+        "easting_2026_m": 446475.0,
+        "shift_east_m": 30.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.51521266085994,
+            -6.919570725888193
+          ],
+          [
+            110.51548421843813,
+            -6.919571002442107
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 780,
+        "northing_m": 9235015.0,
+        "easting_2017_m": 444165.0,
+        "easting_2026_m": 446795.0,
+        "shift_east_m": 2630.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49457335582478,
+            -6.920453818497999
+          ],
+          [
+            110.51837991652228,
+            -6.920478510034791
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 790,
+        "northing_m": 9234915.0,
+        "easting_2017_m": 444355.0,
+        "easting_2026_m": 443215.0,
+        "shift_east_m": -1140.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49629225955091,
+            -6.92136020648206
+          ],
+          [
+            110.48597307091786,
+            -6.921349169528549
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 800,
+        "northing_m": 9234815.0,
+        "easting_2017_m": 443275.0,
+        "easting_2026_m": 442935.0,
+        "shift_east_m": -340.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48651520800739,
+            -6.922254318860619
+          ],
+          [
+            110.48343755241063,
+            -6.922250986885377
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 810,
+        "northing_m": 9234715.0,
+        "easting_2017_m": 443355.0,
+        "easting_2026_m": 442795.0,
+        "shift_east_m": -560.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.4872383860534,
+            -6.923159662890506
+          ],
+          [
+            110.48216929681679,
+            -6.923154171313676
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 820,
+        "northing_m": 9234615.0,
+        "easting_2017_m": 442345.0,
+        "easting_2026_m": 442345.0,
+        "shift_east_m": 0.0,
+        "zone": "Selatan",
+        "direction": "tetap",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.47809493056162,
+            -6.92405428087989
+          ],
+          [
+            110.47809493056162,
+            -6.92405428087989
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 830,
+        "northing_m": 9234515.0,
+        "easting_2017_m": 442495.0,
+        "easting_2026_m": 442465.0,
+        "shift_east_m": -30.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.47945173208974,
+            -6.924960330702202
+          ],
+          [
+            110.479180172939,
+            -6.924960033357601
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 840,
+        "northing_m": 9234415.0,
+        "easting_2017_m": 442585.0,
+        "easting_2026_m": 442395.0,
+        "shift_east_m": -190.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48026541951266,
+            -6.925865783633589
+          ],
+          [
+            110.4785455415902,
+            -6.925863900530197
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 850,
+        "northing_m": 9234315.0,
+        "easting_2017_m": 442725.0,
+        "easting_2026_m": 441575.0,
+        "shift_east_m": -1150.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48153171046881,
+            -6.926771729178903
+          ],
+          [
+            110.47112190842967,
+            -6.926760262562148
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 860,
+        "northing_m": 9234215.0,
+        "easting_2017_m": 442805.0,
+        "easting_2026_m": 441535.0,
+        "shift_east_m": -1270.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48225488469338,
+            -6.927677080423114
+          ],
+          [
+            110.47075882020255,
+            -6.927664419998485
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 870,
+        "northing_m": 9234115.0,
+        "easting_2017_m": 442925.0,
+        "easting_2026_m": 441445.0,
+        "shift_east_m": -1480.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.48334014348183,
+            -6.928582824475756
+          ],
+          [
+            110.4699431291247,
+            -6.928568072477369
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 880,
+        "northing_m": 9234015.0,
+        "easting_2017_m": 442795.0,
+        "easting_2026_m": 441175.0,
+        "shift_east_m": -1620.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.4821623905329,
+            -6.929486105781995
+          ],
+          [
+            110.46749806742267,
+            -6.929469900337679
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 890,
+        "northing_m": 9233915.0,
+        "easting_2017_m": 442795.0,
+        "easting_2026_m": 440935.0,
+        "shift_east_m": -1860.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.482161403393,
+            -6.930390667710962
+          ],
+          [
+            110.46532455888386,
+            -6.930372020522998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 900,
+        "northing_m": 9233815.0,
+        "easting_2017_m": 443765.0,
+        "easting_2026_m": 440735.0,
+        "shift_east_m": -3030.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49094095600145,
+            -6.931304718800328
+          ],
+          [
+            110.46351312545754,
+            -6.931274539098234
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 910,
+        "northing_m": 9233715.0,
+        "easting_2017_m": 443915.0,
+        "easting_2026_m": 440575.0,
+        "shift_east_m": -3340.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49229780446771,
+            -6.9322107350171995
+          ],
+          [
+            110.46206376888735,
+            -6.932177460360377
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 920,
+        "northing_m": 9233615.0,
+        "easting_2017_m": 444105.0,
+        "easting_2026_m": 440395.0,
+        "shift_east_m": -3710.0,
+        "zone": "Selatan",
+        "direction": "maju_ke_barat",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.49401674419195,
+            -6.933117133556938
+          ],
+          [
+            110.4604333650297,
+            -6.93308017111728
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 930,
+        "northing_m": 9233515.0,
+        "easting_2017_m": 448135.0,
+        "easting_2026_m": 448215.0,
+        "shift_east_m": 80.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.53049610823237,
+            -6.934059162263911
+          ],
+          [
+            110.53122028551707,
+            -6.934059877627925
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 940,
+        "northing_m": 9233415.0,
+        "easting_2017_m": 447715.0,
+        "easting_2026_m": 447765.0,
+        "shift_east_m": 50.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.52669327589413,
+            -6.934959956364119
+          ],
+          [
+            110.5271458872992,
+            -6.934960407278392
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "row": 950,
+        "northing_m": 9233315.0,
+        "easting_2017_m": 447295.0,
+        "easting_2026_m": 447315.0,
+        "shift_east_m": 20.0,
+        "zone": "Selatan",
+        "direction": "mundur_ke_timur",
+        "source_crs": "EPSG:32749"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            110.52289043105903,
+            -6.935860718994771
+          ],
+          [
+            110.52307147586107,
+            -6.935860900885576
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ Repositori tugas besar **Pengolahan Citra Digital (PCD)** — Semester Gasal 202
 
 ## Status proyek
 
-Tahap 1–3 (akuisisi/inventarisasi, eksplorasi dataset, dan prapemrosesan) telah dikerjakan sebagai kontribusi Anggota 1. Tahap segmentasi, ekstraksi fitur, representasi, dan evaluasi masih menjadi pekerjaan lanjutan kelompok.
+Tahap 1–3 (akuisisi/inventarisasi, eksplorasi dataset, dan prapemrosesan) telah dikerjakan oleh Anggota 1. Tahap 4–5 (pemrosesan/segmentasi dan ekstraksi fitur) telah diselesaikan, dieksekusi, dan diverifikasi pada data riil Sentinel-2 2017 & 2026 oleh Anggota 2 (ringkasan hasil ada pada `reports/segmentation/summary.md` dan `reports/features/summary.md`). Tahap 6–7 (representasi, analisis, dan evaluasi terhadap ground truth) masih menjadi pekerjaan lanjutan kelompok.
 
 ## Tujuan penelitian
 
@@ -50,17 +50,21 @@ Minimal dua algoritma inti harus diimplementasikan sendiri sesuai definisi pada 
 ├── data/
 │   ├── raw/              # GeoTIFF sumber (disimpan di luar Git jika besar)
 │   ├── aoi/              # AOI GeoJSON
-│   ├── processed/        # hasil prapemrosesan (dibuat ulang dari data raw)
+│   ├── processed/        # hasil Tahap 3 (2017/, 2026/), Tahap 4 (segmentation/), Tahap 5 (features/)
 │   └── ground_truth/     # titik/poligon referensi independen
 ├── logs/
 │   └── contribution.md
 ├── notebooks/
 │   ├── 01_data_inventory.ipynb
 │   ├── 02_dataset_exploration.ipynb
-│   └── 03_preprocessing.ipynb
+│   ├── 03_preprocessing.ipynb
+│   ├── 04_segmentation.ipynb
+│   └── 05_feature_extraction.ipynb
 ├── reports/
-│   ├── eda/              # grafik dan tabel eksplorasi
-│   ├── processing/       # ringkasan preprocessing
+│   ├── eda/              # grafik, tabel, dan ringkasan eksplorasi (Tahap 2)
+│   ├── processing/       # ringkasan preprocessing (Tahap 3)
+│   ├── segmentation/     # grafik, tabel, dan ringkasan segmentasi (Tahap 4)
+│   ├── features/         # grafik, tabel, dan ringkasan ekstraksi fitur (Tahap 5)
 │   ├── scene_inventory.csv
 │   ├── proposal.md
 │   ├── progress.md
@@ -99,6 +103,8 @@ Jalankan berurutan:
 1. `01_data_inventory.ipynb` — inventaris metadata dan validasi awal.
 2. `02_dataset_exploration.ipynb` — EDA dan penyimpanan grafik/tabel.
 3. `03_preprocessing.ipynb` — cropping, reflektansi, quality mask, dan output siap segmentasi.
+4. `04_segmentation.ipynb` — indeks air (NDWI/MNDWI), perbandingan Otsu *from scratch* vs Sauvola adaptif lokal, uji sensitivitas, morfologi, dan pelabelan komponen.
+5. `05_feature_extraction.ipynb` — luas fisik & perubahan darat–air, fitur bentuk/spektral objek, GLCM *from scratch*, kode rantai Freeman & deskriptor Fourier *from scratch*, serta jarak pergeseran garis pantai.
 
 Fungsi reusable berada di `src/`. Notebook berperan sebagai orkestrasi, visualisasi, dan interpretasi.
 

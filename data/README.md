@@ -4,7 +4,7 @@
 
 - `raw/`: GeoTIFF Sentinel-2 sumber. File mentah tidak diedit.
 - `aoi/`: AOI resmi kelompok dalam GeoJSON.
-- `processed/`: raster hasil cropping dan quality masking; dapat dibuat ulang dari `raw/`.
+- `processed/`: hasil turunan pipeline yang dapat dibuat ulang dari `raw/`, mencakup raster preprocessing Tahap 3 (`2017/`, `2026/`), hasil segmentasi Tahap 4 (`segmentation/`), serta raster perubahan dan vektor garis pantai Tahap 5 (`features/`). Lihat `data/processed/README.md`.
 - `ground_truth/`: titik/poligon referensi independen untuk evaluasi tahap akhir.
 
 ## Data sumber saat ini

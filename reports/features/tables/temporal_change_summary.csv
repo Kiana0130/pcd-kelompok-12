@@ -1,0 +1,7 @@
+transition,description,pixels,area_m2,area_ha,pct_common_valid
+stable_land,Daratan tetap,197001,19700100.0,1970.01,19.94813511198239
+stable_water,Perairan tetap,695982,69598200.0,6959.82,70.47447968034541
+land_to_water,Daratan -> Perairan (indikasi genangan/abrasi),56729,5672900.0,567.29,5.744324936257425
+water_to_land,Perairan -> Daratan (indikasi akresi/surut/reklamasi),37854,3785400.0,378.54,3.8330602714147712
+land_to_coastal_sea,Daratan -> Laut utama,19284,1928400.0,192.84,1.9526796183748731
+coastal_sea_to_land,Laut utama -> Daratan,27782,2778200.0,277.82,2.813179068538204
