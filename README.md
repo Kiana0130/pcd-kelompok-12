@@ -4,7 +4,7 @@ Repositori tugas besar **Pengolahan Citra Digital (PCD)** — Semester Gasal 202
 
 ## Status proyek
 
-Tahap 1–3 (akuisisi/inventarisasi, eksplorasi dataset, dan prapemrosesan) telah dikerjakan oleh Anggota 1. Tahap 4–5 (pemrosesan/segmentasi dan ekstraksi fitur) telah diselesaikan, dieksekusi, dan diverifikasi pada data riil Sentinel-2 2017 & 2026 oleh Anggota 2 (ringkasan hasil ada pada `reports/segmentation/summary.md` dan `reports/features/summary.md`). Tahap 6–7 (representasi, analisis, dan evaluasi terhadap ground truth) masih menjadi pekerjaan lanjutan kelompok.
+Tahap 1–3 (akuisisi/inventarisasi, eksplorasi dataset, dan prapemrosesan) telah dikerjakan oleh Anggota 1. Tahap 4–5 (pemrosesan/segmentasi dan ekstraksi fitur) telah diselesaikan, dieksekusi, dan diverifikasi pada data riil Sentinel-2 2017 & 2026 oleh Anggota 2 (ringkasan hasil ada pada `reports/segmentation/summary.md` dan `reports/features/summary.md`). Tahap 6 (peta overlay, tabel atribut, signature kontur; `reports/representation/`) dan Tahap 7 (analisis, ketidakpastian, diskusi; `reports/analysis/summary.md`) telah dikerjakan dengan bantuan AI. **Evaluasi terhadap ground truth belum selesai:** 150 titik referensi sudah dirancang tetapi masih harus dilabel manual oleh kelompok (`data/ground_truth/README.md`).
 
 ## Tujuan penelitian
 
@@ -59,7 +59,9 @@ Minimal dua algoritma inti harus diimplementasikan sendiri sesuai definisi pada 
 │   ├── 02_dataset_exploration.ipynb
 │   ├── 03_preprocessing.ipynb
 │   ├── 04_segmentation.ipynb
-│   └── 05_feature_extraction.ipynb
+│   ├── 05_feature_extraction.ipynb
+│   ├── 06_representation.ipynb
+│   └── 07_analysis.ipynb
 ├── reports/
 │   ├── eda/              # grafik, tabel, dan ringkasan eksplorasi (Tahap 2)
 │   ├── processing/       # ringkasan preprocessing (Tahap 3)
@@ -105,6 +107,9 @@ Jalankan berurutan:
 3. `03_preprocessing.ipynb` — cropping, reflektansi, quality mask, dan output siap segmentasi.
 4. `04_segmentation.ipynb` — indeks air (NDWI/MNDWI), perbandingan Otsu *from scratch* vs Sauvola adaptif lokal, uji sensitivitas, morfologi, dan pelabelan komponen.
 5. `05_feature_extraction.ipynb` — luas fisik & perubahan darat–air, fitur bentuk/spektral objek, GLCM *from scratch*, kode rantai Freeman & deskriptor Fourier *from scratch*, serta jarak pergeseran garis pantai.
+
+6. `06_representation.ipynb` — peta overlay garis pantai (latar citra bila raster Tahap 3 tersedia), tabel atribut, signature kontur.
+7. `07_analysis.ipynb` — ringkasan per zona, ketidakpastian ambang, perancangan titik referensi, dan evaluasi (otomatis setelah label diisi).
 
 Fungsi reusable berada di `src/`. Notebook berperan sebagai orkestrasi, visualisasi, dan interpretasi.
 
