@@ -1,8 +1,9 @@
 """Reusable helpers for Stage 1: imagery acquisition and metadata inventory.
 
 These functions inspect downloaded raster products and AOI geometry. They do not
-download data from Earth Engine; acquisition itself is documented in
-``notebooks/00_scene_acquisition.ipynb``.
+download data from Earth Engine: scene acquisition (collection ``COPERNICUS/S2_SR_HARMONIZED``,
+export grid 10 m, EPSG:32749) is performed outside the repository and its results are
+documented in ``reports/scene_inventory.csv`` and ``data/README.md``.
 """
 from __future__ import annotations
 

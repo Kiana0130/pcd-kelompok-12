@@ -42,6 +42,10 @@ Kurva optimasi varians antarkelas $\sigma_B^2(t)$ mencapai puncak tunggal yang t
 
 - **Pergeseran ambang Otsu ($\pm 0{,}05$ s.d. $\pm 0{,}10$):** pada rentang $\pm 0{,}05$, IoU terhadap mask dasar tetap tinggi (`0,983–0,985` untuk 2017; `0,985–0,987` untuk 2026) dengan variasi luas `-123,62` s.d. `+111,14 ha` (2017) dan `-120,13` s.d. `+106,88 ha` (2026).
 - **Radius kernel morfologi (`0..3` piksel):** radius `1` piksel menurunkan jumlah komponen air dari `284` menjadi `261` (2017) dan dari `284` menjadi `266` (2026) tanpa menghapus pematang tambak utama (`figures/04_parameter_sensitivity.png`).
+- **Sensitivitas parameter Sauvola (`tables/sauvola_parameter_sensitivity.csv`):** pada `window_size` 31–101 dan `k` 0,1–0,3, kesesuaian Sauvola terhadap Otsu tetap rendah (41,9–62,3%) dengan IoU 0,21–0,51. Memperbesar `window_size` atau mengecilkan `k` hanya menaikkan luas air secara terbatas dan tidak menyelesaikan kegagalan pada laut homogen. Nilai baku `window_size = 51` (±510 m), `k = 0,2`, `r = 0,5` (Sauvola & Pietikäinen, 2000) dipertahankan; justifikasi parameter ada di Notebook 04.
+
+- **Sensitivitas jumlah bin histogram Otsu (`tables/otsu_nbins_sensitivity.csv`):** pada `nbins` 64–512, ambang bergeser paling banyak 0,0035 dan IoU mask terhadap `nbins = 256` tetap ≥ 0,9989; luas air bervariasi < 0,25%. `nbins = 256` (resolusi histogram standar) dipertahankan.
+- **Sensitivitas ambang ukuran objek minimum (`tables/min_object_pixels_sensitivity.csv`):** menaikkan `min_water_pixels = min_land_pixels` dari 0 ke 50 piksel (0–0,5 ha) mengubah luas air 7.337,70 -> 7.377,50 ha (2017) dan 7.816,47 -> 7.855,33 ha (2026), yaitu < 0,6%, dan mengubah jumlah komponen dari 239 menjadi 251 (2017) serta dari 256 menjadi 248 (2026). Nilai `25` piksel (0,25 ha) berada di tengah rentang dan dipakai untuk membuang derau tanpa menghapus petak tambak.
 
 ## 5. Ringkasan komponen pascapemrosesan (`tables/component_summary.csv`)
 

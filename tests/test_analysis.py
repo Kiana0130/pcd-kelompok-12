@@ -17,12 +17,17 @@ def test_binary_metrics_known_values():
 
 
 def test_sampling_is_reproducible_and_unlabelled():
-    aoi, line = box(440000, 9230000, 450000, 9240000), LineString([(445000, 9231000), (445000, 9239000)])
-    a, b = an.sample_reference_points(aoi, [line]), an.sample_reference_points(aoi, [line])
+    aoi = box(440000, 9230000, 450000, 9240000)
+    scl = np.full((100, 100), 5, dtype=np.uint8)
+    scl[:, :50] = 6  # SCL water boundary at column 50
+    tf = from_origin(440000, 9240000, 100, 100)  # 100 m pixel
+    a = an.sample_reference_points(aoi, [(scl, tf)])
+    b = an.sample_reference_points(aoi, [(scl, tf)])
     pd.testing.assert_frame_equal(a, b)
     assert len(a) == 150 and (a.label_2017 == "").all()
     near = a[a.stratum == "transisi"]
-    assert (near.easting_m - 445000).abs().max() <= 100.1
+    assert len(near) == 50
+    assert (near.easting_m - 444950).abs().max() <= 100.1
 
 
 def test_evaluation_reads_masks_and_skips_nodata(tmp_path):

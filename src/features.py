@@ -9,7 +9,7 @@ import numpy as np
 import pandas as pd
 from rasterio.transform import Affine
 from rasterio.warp import transform_geom
-from scipy.ndimage import binary_dilation, binary_fill_holes
+from scipy.ndimage import binary_dilation
 from scipy.spatial import cKDTree
 from skimage.feature import graycomatrix, graycoprops
 from skimage.measure import label, regionprops
@@ -40,6 +40,14 @@ FREEMAN_STEP_TO_CODE: dict[tuple[int, int], int] = {
 }
 FREEMAN_CODE_TO_STEP: dict[int, tuple[int, int]] = {
     code: step for step, code in FREEMAN_STEP_TO_CODE.items()
+}
+
+# Clockwise 8-neighbour order used by Moore boundary tracing: N, NE, E, SE, S, SW, W, NW.
+_MOORE_OFFSETS: tuple[tuple[int, int], ...] = (
+    (-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1), (-1, -1),
+)
+_MOORE_STEP_TO_DIR: dict[tuple[int, int], int] = {
+    step: idx for idx, step in enumerate(_MOORE_OFFSETS)
 }
 
 
@@ -513,82 +521,186 @@ def run_glcm_levels_sensitivity(
     return pd.concat(non_empty, ignore_index=True) if non_empty else pd.DataFrame()
 
 
-def _longest_8connected_path(component_mask: np.ndarray) -> np.ndarray:
-    """Extract an ordered 8-connected backbone path across a binary pixel component."""
-    coords = np.argwhere(component_mask)
-    if coords.shape[0] <= 1:
-        return coords.astype(np.int32)
+def run_glcm_distance_angle_sensitivity(
+    index_array: np.ndarray,
+    class_map: np.ndarray,
+    valid_mask: np.ndarray,
+    levels: int = 16,
+    distances: Sequence[int] = (1, 2, 3),
+    angles: Sequence[float] = (0.0, np.pi / 4.0, np.pi / 2.0, 3.0 * np.pi / 4.0),
+    year: int | None = None,
+) -> pd.DataFrame:
+    """Measure GLCM texture sensitivity to pixel distance and direction (angle).
 
-    pixel_set = {(int(r), int(c)) for r, c in coords}
-    neighbors: dict[tuple[int, int], list[tuple[int, int]]] = {}
-    offsets = [(-1, 0), (0, 1), (1, 0), (0, -1), (-1, 1), (1, 1), (1, -1), (-1, -1)]
-    for r, c in pixel_set:
-        neighbors[(r, c)] = [
-            (r + dr, c + dc) for dr, dc in offsets if (r + dr, c + dc) in pixel_set
-        ]
+    Per class, features are computed for the direction-averaged GLCM at each distance and
+    for each single angle at distance 1. Demonstrates that the ordering of classes by
+    homogeneity/contrast is preserved across distances and angles.
+    """
+    valid = np.asarray(valid_mask, dtype=bool) & np.isfinite(index_array) & (class_map != MASK_NODATA)
+    quantized = quantize_to_levels(index_array, valid_mask=valid, levels=levels, vmin=-1.0, vmax=1.0)
+    class_names = {CLASS_LAND: "land", CLASS_COASTAL_SEA: "coastal_sea", CLASS_INLAND_WATER: "inland_water"}
 
-    # Start from a degree-1 endpoint (preferring northernmost) if available.
-    endpoints = [pt for pt, nbrs in neighbors.items() if len(nbrs) == 1]
-    seed = min(endpoints) if endpoints else min(pixel_set)
+    def _row(cls_id: int, cls_name: str, distance: int, angle_label: str, ang) -> dict[str, Any]:
+        glcm = compute_glcm_from_scratch(
+            quantized, distances=(int(distance),), angles=ang, levels=levels,
+            symmetric=True, normed=True, valid_mask=valid & (class_map == cls_id),
+        )
+        props = glcm_properties_from_scratch(glcm)
+        row: dict[str, Any] = {
+            "class_name": cls_name,
+            "distance_px": int(distance),
+            "angle_label": angle_label,
+        }
+        if year is not None:
+            row["year"] = int(year)
+        for name, values in props.items():
+            row[name.lower()] = float(np.mean(values))
+        return row
 
-    def _bfs_farthest(start: tuple[int, int]) -> tuple[tuple[int, int], dict[tuple[int, int], tuple[int, int] | None]]:
-        from collections import deque
+    rows: list[dict[str, Any]] = []
+    for cls_id, cls_name in class_names.items():
+        cls_mask = valid & (class_map == cls_id)
+        if int(np.sum(cls_mask)) < 4:
+            continue
+        for distance in distances:
+            rows.append(_row(cls_id, cls_name, int(distance), "rata-rata_4_arah", angles))
+        for ang in angles:
+            label = f"{int(round(np.degrees(ang)))}_derajat"
+            rows.append(_row(cls_id, cls_name, 1, label, (ang,)))
+    return pd.DataFrame(rows)
 
-        queue = deque([start])
-        parent: dict[tuple[int, int], tuple[int, int] | None] = {start: None}
-        last = start
-        while queue:
-            cur = queue.popleft()
-            last = cur
-            for nxt in neighbors[cur]:
-                if nxt not in parent:
-                    parent[nxt] = cur
-                    queue.append(nxt)
-        return last, parent
 
-    far_a, _ = _bfs_farthest(seed)
-    far_b, parent = _bfs_farthest(far_a)
+def _moore_trace_boundary(mask: np.ndarray) -> np.ndarray:
+    """Trace the outer boundary of an 8-connected foreground region (Moore-neighbor tracing).
 
-    path: list[tuple[int, int]] = []
-    cur: tuple[int, int] | None = far_b
-    while cur is not None:
+    The trace starts at the topmost-leftmost foreground pixel and walks clockwise around
+    the outer boundary, returning the ordered foreground boundary pixels ``(row, col)``.
+    Interior holes are not traced. The walk ends (Jacob's stopping criterion) when a
+    ``(pixel, backtrack direction)`` state repeats.
+    """
+    rows, cols = np.nonzero(mask)
+    if rows.size == 0:
+        return np.empty((0, 2), dtype=np.int32)
+    order = np.lexsort((cols, rows))
+    start = (int(rows[order[0]]), int(cols[order[0]]))
+    height, width = mask.shape
+
+    def foreground(r: int, c: int) -> bool:
+        return 0 <= r < height and 0 <= c < width and bool(mask[r, c])
+
+    path = [start]
+    cur = start
+    back_dir = 6  # west neighbor of the topmost-leftmost pixel is outside/background
+    seen = {(cur, back_dir)}
+    while True:
+        nxt = None
+        for k in range(1, 9):
+            d = (back_dir + k) % 8
+            r = cur[0] + _MOORE_OFFSETS[d][0]
+            c = cur[1] + _MOORE_OFFSETS[d][1]
+            if foreground(r, c):
+                nxt = (r, c)
+                prev_d = (d - 1) % 8
+                break
+        if nxt is None:
+            break  # isolated single pixel
+        back = (cur[0] + _MOORE_OFFSETS[prev_d][0], cur[1] + _MOORE_OFFSETS[prev_d][1])
+        step = (back[0] - nxt[0], back[1] - nxt[1])
+        back_dir = _MOORE_STEP_TO_DIR[step]
+        cur = nxt
+        if (cur, back_dir) in seen:
+            break
+        seen.add((cur, back_dir))
         path.append(cur)
-        cur = parent[cur]
-    path.reverse()
-
-    # Keep consistent North-to-South orientation when endpoints differ in row.
-    if path[0][0] > path[-1][0]:
-        path.reverse()
     return np.asarray(path, dtype=np.int32)
+
+
+def _fill_interior_nodata_class(class_map: np.ndarray, valid_mask: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """Fill invalid pixels inside the AOI hull with the nearest valid class label.
+
+    The AOI footprint is recovered as the convex hull of the valid pixels (the AOI is a
+    rectangle, rotated only slightly by the map projection). Invalid pixels inside that hull
+    (e.g. SCL-7 unclassified patches) inherit the class of the nearest valid pixel so the
+    shoreline contour is not broken by data gaps; pixels outside the hull stay invalid.
+    """
+    from scipy.ndimage import distance_transform_edt
+    from skimage.morphology import convex_hull_image
+
+    valid = np.asarray(valid_mask, dtype=bool)
+    hull = convex_hull_image(valid)
+    interior = hull & ~valid
+    if not np.any(interior):
+        return np.asarray(class_map, dtype=np.int16).copy(), hull
+
+    _, (nearest_r, nearest_c) = distance_transform_edt(~valid, return_indices=True)
+    filled = np.asarray(class_map, dtype=np.int16).copy()
+    filled[interior] = filled[nearest_r[interior], nearest_c[interior]]
+    return filled, hull
 
 
 def extract_primary_shoreline_pixels(
     coastal_sea_mask: np.ndarray,
     valid_mask: np.ndarray,
 ) -> np.ndarray:
-    """Extract ordered 8-connected (row, col) shoreline pixels along the main sea-land boundary.
+    """Extract the ordered outer shoreline contour of the main coastal-sea body.
 
-    Fills isolated interior holes (e.g. small mangrove islands and SCL-7 gaps inside the AOI)
-    so the primary coastline contour spans continuously across the AOI rather than breaking into
-    disconnected fragments.
+    The shoreline is the outer boundary of the largest 8-connected ``coastal_sea``
+    component, traced with Moore-neighbor tracing on the pixel grid (8-connected steps).
+    Nodata gaps enclosed inside the AOI (e.g. SCL-7 unclassified patches) are filled with
+    the nearest valid class before tracing, so the contour does not break at data gaps.
+    Boundary pixels along the AOI cut edge (no valid non-sea neighbour) are removed,
+    leaving the shoreline segment inside the AOI (open curve with ends at the AOI edge).
     """
-    sea = np.asarray(coastal_sea_mask, dtype=bool)
-    aoi_interior = binary_fill_holes(np.asarray(valid_mask, dtype=bool))
-    sea_filled = binary_fill_holes(sea)
-    non_sea_inside_aoi = aoi_interior & ~sea_filled
+    valid = np.asarray(valid_mask, dtype=bool)
+    raw_sea = np.asarray(coastal_sea_mask, dtype=bool) & valid
+    if not np.any(raw_sea):
+        raise ValueError("Mask laut utama kosong; tidak dapat mengekstrak garis pantai.")
 
-    cross = np.array([[0, 1, 0], [1, 1, 1], [0, 1, 0]], dtype=bool)
-    adjacent_to_land = binary_dilation(non_sea_inside_aoi, structure=cross, border_value=0)
-    shoreline_mask = sea_filled & adjacent_to_land
+    class_like = np.where(raw_sea, 1, 0).astype(np.int16)
+    filled, hull = _fill_interior_nodata_class(class_like, valid)
+    sea = filled == 1
 
-    if not np.any(shoreline_mask):
-        raise ValueError("Tidak ditemukan piksel garis pantai antara laut utama dan daratan valid.")
-
-    labeled = label(shoreline_mask, connectivity=2)
+    labeled = label(sea, connectivity=2)
     counts = np.bincount(labeled.ravel())
     largest_lbl = int(np.argmax(counts[1:]) + 1)
-    primary_component = labeled == largest_lbl
-    return _longest_8connected_path(primary_component)
+    main_sea = labeled == largest_lbl
+
+    height, width = sea.shape
+    padded = np.pad(main_sea, 1, mode="edge")
+    loop = _moore_trace_boundary(padded) - 1
+    if loop.shape[0] < 3:
+        raise ValueError("Tidak ditemukan kontur garis pantai laut utama yang memadai.")
+
+    # Keep only boundary pixels that actually touch valid non-sea (land/inland water):
+    # the AOI rectangle cuts through the sea, so boundary pixels along the AOI cut edge
+    # (no valid non-sea neighbour) are not shoreline.
+    in_bounds = (
+        (loop[:, 0] >= 0) & (loop[:, 0] < height)
+        & (loop[:, 1] >= 0) & (loop[:, 1] < width)
+    )
+    non_sea_valid = hull & ~sea
+    touches_non_sea = binary_dilation(non_sea_valid, structure=np.ones((3, 3), dtype=bool), border_value=0)
+    is_coast = in_bounds.copy()
+    is_coast[in_bounds] = touches_non_sea[loop[in_bounds, 0], loop[in_bounds, 1]]
+    if not np.any(is_coast):
+        raise ValueError("Tidak ditemukan piksel garis pantai antara laut utama dan daratan valid.")
+
+    if np.all(is_coast):
+        return loop
+
+    # Rotate the closed loop to start at a non-shoreline pixel, then pick the longest
+    # contiguous shoreline run (consecutive pixels stay 8-connected inside a run).
+    start_idx = int(np.argmin(is_coast))  # first non-shoreline pixel
+    keep_rot = np.roll(is_coast, -start_idx)
+    loop_rot = np.roll(loop, -start_idx, axis=0)
+    d = np.diff(np.concatenate([[0], keep_rot.astype(int), [0]]))
+    starts = np.where(d == 1)[0]
+    ends = np.where(d == -1)[0]
+    best = max(zip(starts, ends), key=lambda se: se[1] - se[0])
+    shore = loop_rot[best[0]:best[1]]
+    if shore.shape[0] < 2:
+        raise ValueError("Segmen garis pantai di dalam AOI terlalu pendek.")
+    return shore.astype(np.int32)
 
 
 def freeman_chain_code_from_scratch(
@@ -663,17 +775,24 @@ def pixel_coords_to_map_coords(
     return np.column_stack([xs, ys])
 
 
-def _resample_polyline_uniform(xy_coords: np.ndarray, num_samples: int) -> np.ndarray:
-    """Resample an open polyline at uniform arc-length intervals."""
+def _resample_polyline_uniform(xy_coords: np.ndarray, num_samples: int, closed: bool = False) -> np.ndarray:
+    """Resample a polyline at uniform arc-length intervals.
+
+    If ``closed`` is True the polyline is treated as a closed loop: the first point is
+    appended to close the curve and ``num_samples`` points are sampled per period
+    (``endpoint=False``) so the Fourier transform sees a periodic signal.
+    """
     pts = np.asarray(xy_coords, dtype=np.float64)
     if pts.shape[0] < 2:
         raise ValueError("Kontur membutuhkan minimal 2 titik untuk resampling.")
+    if closed and not np.allclose(pts[0], pts[-1]):
+        pts = np.vstack([pts, pts[0]])
     seg_lens = np.linalg.norm(np.diff(pts, axis=0), axis=1)
     cum_len = np.concatenate([[0.0], np.cumsum(seg_lens)])
     total_len = float(cum_len[-1])
     if total_len <= 0.0:
         return np.repeat(pts[:1], num_samples, axis=0)
-    target_s = np.linspace(0.0, total_len, int(num_samples))
+    target_s = np.linspace(0.0, total_len, int(num_samples), endpoint=not closed)
     xs = np.interp(target_s, cum_len, pts[:, 0])
     ys = np.interp(target_s, cum_len, pts[:, 1])
     return np.column_stack([xs, ys])
@@ -683,11 +802,17 @@ def fourier_descriptors_from_scratch(
     xy_coords: np.ndarray,
     num_samples: int = 256,
     num_harmonics: int = 32,
+    closed: bool = True,
 ) -> dict[str, Any]:
-    """Compute complex contour Fourier descriptors from explicit DFT definition."""
+    """Compute complex contour Fourier descriptors from explicit DFT definition.
+
+    By default the polyline is closed (first point re-appended) so the sampled complex
+    signal z(u) is periodic and the DFT has no endpoint discontinuity; pass ``closed=False``
+    to analyse an open curve as-is.
+    """
     if num_samples < 8:
         raise ValueError("num_samples minimal 8.")
-    resampled = _resample_polyline_uniform(xy_coords, num_samples=int(num_samples))
+    resampled = _resample_polyline_uniform(xy_coords, num_samples=int(num_samples), closed=closed)
     z = resampled[:, 0] + 1j * resampled[:, 1]
 
     n = z.size
@@ -747,6 +872,65 @@ def reconstruct_from_fourier_descriptors(
     idft_matrix = np.exp(2j * np.pi * k * u / n) / n
     z_rec = idft_matrix @ truncated
     return np.column_stack([z_rec.real, z_rec.imag])
+
+
+def run_fourier_parameter_sensitivity(
+    xy_coords: np.ndarray,
+    harmonic_list: Sequence[int] = (4, 8, 16, 32, 64),
+    sample_list: Sequence[int] = (128, 256, 512),
+) -> pd.DataFrame:
+    """Measure Fourier descriptor reconstruction error versus sample count and harmonic count.
+
+    Reconstruction error is the RMS distance between the original uniform-resampled
+    closed contour and the inverse DFT truncated to the first ``K`` harmonics.
+    """
+    rows = []
+    for n_samples in sample_list:
+        max_h = max(harmonic_list)
+        fd = fourier_descriptors_from_scratch(
+            xy_coords, num_samples=int(n_samples), num_harmonics=int(max_h), closed=True
+        )
+        original = fd["resampled_xy"]
+        for k in harmonic_list:
+            rec = reconstruct_from_fourier_descriptors(fd["coefficients"], n_harmonics=int(k))
+            err = np.linalg.norm(rec - original, axis=1)
+            rows.append({
+                "num_samples": int(n_samples),
+                "harmonics": int(k),
+                "rmse_m": float(np.sqrt(np.mean(err ** 2))),
+                "max_error_m": float(np.max(err)),
+                "low_freq_energy_ratio": float(fd["low_freq_energy_ratio"]),
+                "fft_rel_diff": float(fd["fft_rel_diff"]),
+            })
+    return pd.DataFrame(rows)
+
+
+def run_transect_spacing_sensitivity(
+    coastal_sea_2017: np.ndarray,
+    valid_2017: np.ndarray,
+    coastal_sea_2026: np.ndarray,
+    valid_2026: np.ndarray,
+    transform: Affine | Sequence[float],
+    spacings_m: Sequence[float] = (50.0, 100.0, 200.0),
+) -> pd.DataFrame:
+    """Measure how transect sampling interval affects per-zone median East-West shift."""
+    rows = []
+    for spacing in spacings_m:
+        tr_df, tr_sum = measure_east_west_transects(
+            coastal_sea_2017, valid_2017, coastal_sea_2026, valid_2026, transform, spacing_m=float(spacing)
+        )
+        if tr_df.empty:
+            continue
+        zs = tr_sum["zone_summary"].set_index("zone")["median"]
+        rows.append({
+            "spacing_m": float(spacing),
+            "n_transects": int(tr_sum["n_transects"]),
+            "median_semua_m": float(tr_df["shift_east_m"].median()),
+            "median_Utara_m": float(zs.get("Utara", np.nan)) if "Utara" in zs else np.nan,
+            "median_Tengah_m": float(zs.get("Tengah", np.nan)) if "Tengah" in zs else np.nan,
+            "median_Selatan_m": float(zs.get("Selatan", np.nan)) if "Selatan" in zs else np.nan,
+        })
+    return pd.DataFrame(rows)
 
 
 def save_shoreline_geojson(

@@ -19,7 +19,9 @@ from src.segmentation import (
     compute_water_indices,
     detect_water_edges,
     otsu_threshold_from_scratch,
+    run_min_object_pixels_sensitivity,
     run_morphology_sensitivity,
+    run_otsu_nbins_sensitivity,
     run_segmentation_for_year,
     run_threshold_sensitivity,
     segment_global_threshold,
@@ -258,3 +260,15 @@ def test_run_segmentation_for_year_integration(tmp_path):
         assert cls[10, 5] == CLASS_COASTAL_SEA
         assert cls[25, 44] == CLASS_INLAND_WATER
         assert cls[5, 50] == CLASS_LAND
+
+
+def test_otsu_nbins_and_min_object_sensitivity():
+    rng = np.random.default_rng(0)
+    index = np.concatenate([rng.normal(-0.4, 0.1, (20, 20)), rng.normal(0.5, 0.1, (20, 20))]).reshape(40, 20).astype(np.float32)
+    valid = np.ones(index.shape, dtype=bool)
+    nb = run_otsu_nbins_sensitivity(index, valid, nbins_list=(64, 128, 256))
+    assert list(nb.nbins) == [64, 128, 256]
+    assert nb.iou_vs_ref.min() > 0.85
+    mask = segment_global_threshold(index, valid, 0.05)
+    mo = run_min_object_pixels_sensitivity(mask, valid, min_pixels_list=(0, 5, 25))
+    assert mo.water_pixels.iloc[0] >= mo.water_pixels.iloc[-1]

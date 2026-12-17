@@ -48,20 +48,26 @@ Distribusi kekompakan dan luas objek ditampilkan pada `figures/02_object_geometr
 | 2026 | `coastal_sea` | 0,1401 | 0,1016 | 0,9529 | 0,3413 | 0,5842 | 0,8823 |
 | 2026 | `inland_water` | 0,6523 | 0,4150 | 0,8156 | 0,1191 | 0,3448 | 0,8249 |
 
+- **Sensitivitas jarak dan arah GLCM (`tables/glcm_distance_angle_sensitivity.csv`):** untuk jarak 1–3 piksel dan tiap arah tunggal, urutan kelas `coastal_sea` > `inland_water` > `land` pada homogenitas dipertahankan di 13 dari 14 kombinasi (satu pengecualian: jarak 3 piksel 2017, `land` 0,664 vs `inland_water` 0,659). Rentang lintas kombinasi: `coastal_sea` homogenitas 0,90–0,96 dan kontras 0,11–0,33; `inland_water` 0,66–0,85 dan 0,47–1,31; `land` 0,62–0,78 dan 0,72–2,06. Jarak lebih jauh hanya menaikkan kontras (tekstur lebih kasar), sehingga jarak 1 piksel (10 m) dan rata-rata 4 arah dipilih agar fitur mewakili tekstur lokal dan tidak bergantung orientasi.
+
 `coastal_sea` memiliki homogenitas tertinggi dan kontras terendah, `land` paling heterogen, sedangkan `inland_water` (tambak/saluran berbatasan pematang) berada di antara keduanya. Uji sensitivitas level kuantisasi (`8, 16, 32, 64` di `tables/glcm_levels_sensitivity.csv` dan `figures/03_glcm_texture_analysis.png`) menunjukkan pemisahan antar kelas tetap konsisten di semua level.
 
-## 4. Kontur garis pantai: Kode Rantai Freeman 8-arah & Deskriptor Fourier *from scratch* (`tables/shoreline_contour_descriptors.csv`)
+## 4. Kontur garis pantai: Moore boundary tracing, Kode Rantai Freeman 8-arah & Deskriptor Fourier *from scratch* (`tables/shoreline_contour_descriptors.csv`)
+
+Garis pantai diekstrak sebagai kontur terluar kawasan laut utama (`coastal_sea`) dengan *Moore-neighbor boundary tracing* pada grid piksel; celah nodata (SCL-7) di dalam AOI diisi kelas valid terdekat dan piksel tepi-potong AOI dikeluarkan.
 
 | Tahun | Piksel Garis Pantai | Langkah Kode Rantai | Panjang Kontur (km) | Deviasi Relatif DFT vs `np.fft.fft` | Rasio Energi Frekuensi Rendah |
 |---|---:|---:|---:|---:|---:|
-| 2017 | 4.652 | 4.651 | 57,16 | 8,83 × 10⁻¹⁵ | 0,9070 |
-| 2026 | 3.661 | 3.660 | 44,73 | 8,83 × 10⁻¹⁵ | 0,9187 |
+| 2017 | 4.884 | 4.883 | 59,48 | 8,83 × 10⁻¹⁵ | 0,9851 |
+| 2026 | 3.773 | 3.772 | 45,83 | 8,83 × 10⁻¹⁵ | 0,9952 |
 
 - Rekonstruksi koordinat dari kode rantai Freeman pada kedua tahun memiliki galat `0` piksel (`figures/04_chain_code_and_fourier.png`).
+- **Sensitivitas parameter Fourier (`tables/fourier_parameter_sensitivity.csv`):** pada `num_samples` 128/256/512, rasio energi frekuensi rendah praktis tidak berubah (0,9851/0,9851/0,9851 untuk 2017 dan 0,9952 untuk 2026), sehingga kerapatan sampel tidak memengaruhi deskriptor. Galat rekonstruksi (RMSE terhadap kontur asli) turun dari 755 m (2017; 509 m 2026) pada K=4 menjadi 362 m (K=8), 204 m (K=16), 78 m (K=32), dan 42 m (K=64) untuk 256 titik sampel; K=32 dipakai karena sudah menangkap bentuk utama (RMSE < 1% panjang kontur) tanpa menyalin derau piksel.
+- Deskriptor Fourier dihitung pada kurva tertutup (titik awal ditambahkan kembali) sehingga sinyal periodik; rasio energi frekuensi rendah 0,985 (2017) dan 0,995 (2026) menunjukkan bentuk garis pantai didominasi komponen frekuensi rendah.
 
 ## 5. Jarak pergeseran garis pantai 2017 vs 2026 (`tables/shoreline_distance_summary.csv`, `tables/shoreline_zone_summary.csv`)
 
-- **Jarak terdekat bertanda (`4.601` titik garis pantai 2017 pada piksel valid 2026):** rerata `-68,06 m` (negatif = mundur ke darat), median `-28,28 m`, P10 `-392,94 m`, P90 `+184,39 m`; `69,09%` titik terindikasi mundur/tergenang dan `21,73%` maju ke arah laut.
+- **Jarak terdekat bertanda (`4.790` titik garis pantai 2017 pada piksel valid 2026):** rerata `+3,67 m`, median `-14,14 m` (negatif = mundur ke darat), P10 `-325,59 m`, P90 `+395,60 m`; `60,81%` titik terindikasi mundur/tergenang dan `29,87%` maju ke arah laut. Jarak terdekat sangat bervariasi (simpangan baku 313 m), sehingga statistik per titik dipakai sebagai indikasi sebaran, sedangkan arah kemunduran utama dibaca dari transek per zona.
 - **Transek Timur–Barat per 100 m (`95` transek, `figures/05_shoreline_shift_profile.png`; positif = bergeser ke Timur/darat):**
 
 | Zona Spasial | Jumlah Transek | Rerata Pergeseran (m) | Median (m) | Rentang Min s.d. Maks (m) |
@@ -70,8 +76,11 @@ Distribusi kekompakan dan luas objek ditampilkan pada `figures/02_object_geometr
 | Tengah | 31 | +137,74 | +140,0 | -220,0 s.d. +580,0 |
 | Selatan | 32 | -61,25 | +25,0 | -3.710,0 s.d. +3.300,0 |
 
+- **Sensitivitas jarak transek (`tables/transect_spacing_sensitivity.csv`):** median seluruh transek tetap `+40 m` untuk jarak 50 m (191 transek), 100 m (95 transek), dan 200 m (47 transek). Median zona Tengah tetap yang terbesar (`+100 m`, `+140 m`, `+150 m`); median zona Utara `+10..+20 m`. Zona Selatan berubah liar (`+40` -> `+25` -> `+215 m`) karena kasus tanggul, sehingga tidak dipakai untuk interpretasi. Jarak 100 m dipilih karena setara 10 piksel dan memberi ~95 transek (cukup rapat untuk profil, tanpa tumpang tindih).
+
 **Interpretasi spasial:** Kemunduran batas laut paling konsisten terlihat di **zona Tengah** (median `+140,0 m`, maks `+580,0 m`), sejalan dengan hilangnya sebagian pulau kecil/pematang terdepan. Di **zona Selatan**, pergeseran ekstrem ke barat (`-3.710,0 m`) disebabkan oleh tanggul lengkung baru pada 2026 yang menutup teluk tambak dari laut terbuka.
 
 ## 6. Keterbatasan
+- Panjang kontur adalah panjang penelusuran kode rantai pada grid piksel (langkah lurus 10 m, diagonal 10√2 m) dari kontur terluar laut utama; pulau kecil yang seluruhnya dikelilingi laut tidak ikut terhitung.
 - Perubahan batas air dan garis pantai tidak dapat disimpulkan otomatis sebagai abrasi permanen sebelum divalidasi terhadap data pasang-surut dan *ground truth* independen pada Tahap 7.
 - Perhitungan luas perubahan pada `common_valid` mengecualikan piksel tidak valid (`SCL = 7` atau awan) di salah satu tanggal.

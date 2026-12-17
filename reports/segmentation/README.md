@@ -19,6 +19,9 @@ Semua gambar raster memuat atribusi Copernicus untuk data 2017 dan 2026.
 - `segmentation_method_comparison.csv` — perbandingan kuantitatif (`agreement_pct`, `iou`, `dice_f1`, `cohen_kappa`) antara Otsu (`MNDWI`), Sauvola lokal, ambang tetap `0`, dan Otsu (`NDWI`).
 - `threshold_sensitivity.csv` — sensitivitas luas air dan IoU terhadap pergeseran ambang Otsu ($\pm 0{,}05$ s.d. $\pm 0{,}10$).
 - `morphology_sensitivity.csv` — sensitivitas luas air dan jumlah komponen terhadap radius disk morfologi (`0..3` piksel).
+- `sauvola_parameter_sensitivity.csv` — sensitivitas Sauvola terhadap `window_size` (`31..101`) dan `k` (`0,1..0,3`) dibandingkan Otsu.
+- `otsu_nbins_sensitivity.csv` — sensitivitas ambang dan luas air Otsu terhadap jumlah bin histogram (`64, 128, 256, 512`).
+- `min_object_pixels_sensitivity.csv` — sensitivitas luas air dan jumlah komponen terhadap ambang ukuran objek minimum (`0..50` piksel).
 - `component_summary.csv` — rekap komponen air, luas per kelas (`ha`), dan status deteksi sisi laut (`fallback_used`).
 
 Untuk daftar dan format berkas raster GeoTIFF hasil segmentasi, lihat `data/processed/segmentation/README.md`.

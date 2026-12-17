@@ -43,7 +43,7 @@ def shoreline_attributes(lines: dict, aoi) -> pd.DataFrame:
         minx, miny, maxx, maxy = line.bounds
         rows.append({
             "tahun": year,
-            "tanggal_citra": DATES[year],
+            "tanggal_citra": DATES.get(year, str(year)),
             "panjang_km": line.length / 1000.0,
             "jarak_ujung_ke_ujung_km": chord / 1000.0,
             "sinuositas": line.length / chord if chord > 0 else np.nan,
@@ -78,7 +78,7 @@ def plot_shoreline_map(lines: dict, aoi, output: str | Path, background: str | P
         ax.imshow(rgb, extent=extent)
     ax.plot(*aoi.exterior.xy, color="black", lw=1, ls="--", label="Batas AOI")
     for year, line in sorted(lines.items()):
-        ax.plot(*line.xy, color=COLORS[year], lw=1.1, label=f"Garis pantai {DATES[year]}")
+        ax.plot(*line.xy, color=COLORS.get(year, "black"), lw=1.1, label=f"Garis pantai {DATES.get(year, year)}")
     minx, miny, maxx, maxy = aoi.bounds
     x0, y0 = minx + 500, miny + 500
     ax.plot([x0, x0 + scale_km * 1000], [y0, y0], color="black", lw=4)

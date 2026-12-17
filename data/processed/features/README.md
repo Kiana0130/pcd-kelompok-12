@@ -12,9 +12,9 @@ Direktori ini berisi produk raster perubahan darat–air dan kontur vektor garis
    - `255`: Tidak valid pada salah satu atau kedua tanggal (di luar `common_valid`)
    - *Catatan:* diabaikan oleh `.gitignore` (`*.tif`) dan dapat dibuat ulang oleh Notebook 05.
 2. `shoreline_2017.geojson` (`FeatureCollection` GeoJSON `LineString`, RFC 7946 `EPSG:4326`):
-   - Kontur garis pantai utama 27 Agustus 2017 (`4.652` piksel, panjang `57,16 km`); properti: `year`, `length_km`, `source_crs` (`EPSG:32749`).
+   - Kontur terluar garis pantai utama 27 Agustus 2017 (hasil Moore boundary tracing, `4.884` piksel, panjang `59,48 km`); properti: `year`, `length_km`, `source_crs` (`EPSG:32749`).
 3. `shoreline_2026.geojson` (`FeatureCollection` GeoJSON `LineString`, RFC 7946 `EPSG:4326`):
-   - Kontur garis pantai utama 25 Agustus 2026 (`3.661` piksel, panjang `44,73 km`); properti: `year`, `length_km`, `source_crs` (`EPSG:32749`).
+   - Kontur terluar garis pantai utama 25 Agustus 2026 (hasil Moore boundary tracing, `3.773` piksel, panjang `45,83 km`); properti: `year`, `length_km`, `source_crs` (`EPSG:32749`).
 4. `shoreline_transects_2017_2026.geojson` (`FeatureCollection` GeoJSON `LineString`, RFC 7946 `EPSG:4326`):
    - `95` garis transek Timur–Barat setiap `100 m` sepanjang sumbu Utara–Selatan; properti tiap fitur: `row`, `northing_m`, `easting_2017_m`, `easting_2026_m`, `shift_east_m`, `zone` (`Utara`/`Tengah`/`Selatan`), `direction`, `source_crs` (`EPSG:32749`).
 

@@ -67,6 +67,8 @@ Minimal dua algoritma inti harus diimplementasikan sendiri sesuai definisi pada 
 │   ├── processing/       # ringkasan preprocessing (Tahap 3)
 │   ├── segmentation/     # grafik, tabel, dan ringkasan segmentasi (Tahap 4)
 │   ├── features/         # grafik, tabel, dan ringkasan ekstraksi fitur (Tahap 5)
+│   ├── representation/   # peta overlay, tabel atribut, signature kontur (Tahap 6)
+│   ├── analysis/         # ringkasan per zona, ketidakpastian, evaluasi (Tahap 7)
 │   ├── scene_inventory.csv
 │   ├── proposal.md
 │   ├── progress.md
@@ -75,9 +77,10 @@ Minimal dua algoritma inti harus diimplementasikan sendiri sesuai definisi pada 
 ├── src/                  # fungsi pipeline reusable
 ├── tests/
 ├── AGENTS.md
-├── requirements.txt
-└── requirements-earth-engine.txt
+└── requirements.txt
 ```
+
+Akuisisi scene (Google Earth Engine, koleksi `COPERNICUS/S2_SR_HARMONIZED`, ekspor grid 10 m `EPSG:32749`) dilakukan di luar repositori; hasilnya didokumentasikan di `reports/scene_inventory.csv`, dan tautan unduh + checksum data mentah ada di `data/README.md`.
 
 ## Menyiapkan environment
 
@@ -90,17 +93,11 @@ python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 ```
 
-Untuk menjalankan notebook akuisisi Google Earth Engine, instal dependensi opsional:
-
-```bash
-python -m pip install -r requirements-earth-engine.txt
-```
-
-Pilih kernel `.venv/bin/python` atau kernel `Python (Demak PCD)` pada VS Code.
+Versi pustaka dipin pada `requirements.txt` (versi terpasang saat pipeline dijalankan). Pilih kernel `.venv/bin/python` atau kernel `Python (Demak PCD)` pada VS Code.
 
 ## Menjalankan notebook
 
-Jalankan berurutan:
+Unduh data mentah lebih dulu sesuai `data/README.md`, lalu jalankan berurutan:
 
 1. `01_data_inventory.ipynb` — inventaris metadata dan validasi awal.
 2. `02_dataset_exploration.ipynb` — EDA dan penyimpanan grafik/tabel.

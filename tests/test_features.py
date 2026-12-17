@@ -25,7 +25,10 @@ from src.features import (
     quantize_to_levels,
     reconstruct_coords_from_chain_code,
     reconstruct_from_fourier_descriptors,
+    run_fourier_parameter_sensitivity,
+    run_glcm_distance_angle_sensitivity,
     run_glcm_levels_sensitivity,
+    run_transect_spacing_sensitivity,
     save_shoreline_geojson,
     save_transects_geojson,
     validate_glcm_against_library,
@@ -180,3 +183,27 @@ def test_shoreline_distance_and_east_west_transects(tmp_path):
 
     payload = json.loads(tr_geojson.read_text(encoding="utf-8"))
     assert len(payload["features"]) == 8
+
+
+def test_parameter_sensitivity_helpers():
+    rng = np.random.default_rng(1)
+    idx = np.where(np.indices((40, 40))[1] < 20, 0.5, -0.3).astype(np.float32) + rng.normal(0, 0.1, (40, 40)).astype(np.float32)
+    cmap = np.where(np.indices((40, 40))[1] < 20, CLASS_COASTAL_SEA, CLASS_LAND).astype(np.uint8)
+    valid = np.ones((40, 40), dtype=bool)
+    gl = run_glcm_distance_angle_sensitivity(idx, cmap, valid, distances=(1, 2), angles=(0.0, np.pi / 2.0), year=2017)
+    assert set(gl["class_name"]) == {"land", "coastal_sea"}
+    assert {"rata-rata_4_arah", "0_derajat", "90_derajat"} <= set(gl["angle_label"])
+    assert ((gl["homogeneity"] > 0) & (gl["homogeneity"] <= 1)).all()
+
+    t = np.linspace(0, 2 * np.pi, 64, endpoint=False)
+    xy = np.column_stack([500.0 + 100 * np.cos(t), 600.0 + 100 * np.sin(t)])
+    fs = run_fourier_parameter_sensitivity(xy, harmonic_list=(2, 8), sample_list=(64, 128))
+    assert len(fs) == 4
+    assert fs.loc[(fs["harmonics"] == 8), "rmse_m"].max() < 1.0
+
+    transform = from_origin(440000.0, 9240000.0, 10.0, 10.0)
+    sea_17 = np.zeros((80, 80), dtype=bool); sea_17[:, :30] = True
+    sea_26 = np.zeros((80, 80), dtype=bool); sea_26[:, :35] = True
+    v = np.ones((80, 80), dtype=bool)
+    ts = run_transect_spacing_sensitivity(sea_17, v, sea_26, v, transform, spacings_m=(100.0, 200.0))
+    assert list(ts["n_transects"]) == [8, 4]

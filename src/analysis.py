@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from rasterio.warp import transform
+from scipy.ndimage import binary_dilation, distance_transform_edt
 from shapely.geometry import Point
 
 from .representation import MAP_CRS
@@ -52,13 +53,40 @@ def net_change_threshold_uncertainty(sensitivity: pd.DataFrame, base_net_ha: flo
     return pd.DataFrame(rows)
 
 
-def sample_reference_points(aoi, shorelines, n_spatial: int = 100, n_transition: int = 50,
+def scl_water_boundary_mask(scl: np.ndarray, buffer_m: float = 0.0, pixel_size_m: float = 10.0) -> np.ndarray:
+    """Pixels valid di sekitar batas kelas SCL Water (6) berdasarkan produk L2A.
+
+    Stratum transisi titik referensi harus **independen dari mask segmentasi** yang akan
+    dievaluasi, sehingga zona transisi diambil dari kelas SCL Water (kode 6) milik produk
+    Sentinel-2 L2A (bukan dari mask Otsu/Sauvola). Bila ``buffer_m`` > 0, zona mencakup
+    piksel valid yang berjarak <= ``buffer_m`` dari batas air SCL.
+    """
+    scl = np.asarray(scl)
+    valid = np.isin(scl, (4, 5, 6))
+    water = valid & (scl == 6)
+    land_valid = valid & ~water
+    # Piksel air SCL yang bersebelahan dengan daratan SCL valid (bukan tepi AOI/nodata).
+    boundary = water & binary_dilation(land_valid, structure=np.ones((3, 3), dtype=bool), border_value=0)
+    if buffer_m <= 0:
+        return boundary
+    dist = distance_transform_edt(~boundary) * float(pixel_size_m)
+    return valid & (dist <= float(buffer_m))
+
+
+def sample_reference_points(aoi, scl_layers=None, n_spatial: int = 100, n_transition: int = 50,
                             buffer_m: float = 100.0, seed: int = 42) -> pd.DataFrame:
-    """Rancang titik referensi TANPA label: acak spasial (grid) + zona transisi pantai."""
+    """Rancang titik referensi TANPA label: acak spasial (grid) + zona transisi pantai.
+
+    ``scl_layers`` adalah daftar pasangan ``(scl_array, transform)`` raster SCL AOI untuk
+    tiap tahun (kelas 4/5/6 valid). Zona transisi diambil dari batas kelas SCL Water (6)
+    sehingga stratum ini tidak mengikuti hasil segmentasi yang akan dievaluasi.
+    """
     rng = np.random.default_rng(seed)
     side = int(round(np.sqrt(n_spatial)))
     if side * side != n_spatial:
         raise ValueError("n_spatial harus kuadrat sempurna.")
+    if scl_layers is None or len(scl_layers) == 0:
+        raise ValueError("scl_layers (raster SCL AOI tiap tahun) wajib diisi untuk stratum transisi.")
     minx, miny, maxx, maxy = aoi.bounds
     dx, dy = (maxx - minx) / side, (maxy - miny) / side
 
@@ -72,12 +100,24 @@ def sample_reference_points(aoi, shorelines, n_spatial: int = 100, n_transition:
     points = [("acak_spasial", draw(minx + i * dx, minx + (i + 1) * dx,
                                     miny + j * dy, miny + (j + 1) * dy, aoi))
               for i in range(side) for j in range(side)]
-    zone = shorelines[0]
-    for line in shorelines[1:]:
-        zone = zone.union(line)
-    zone = zone.buffer(buffer_m).intersection(aoi)
-    points += [("transisi", draw(*np.array(zone.bounds)[[0, 2, 1, 3]], zone))
-               for _ in range(n_transition)]
+
+    shapes = {np.asarray(scl).shape for scl, _ in scl_layers}
+    if len(shapes) != 1:
+        raise ValueError("Semua layer SCL harus memiliki dimensi yang sama.")
+    zone = None
+    for scl, aff in scl_layers:
+        z = scl_water_boundary_mask(scl, buffer_m=buffer_m, pixel_size_m=float(abs(aff.a)))
+        zone = z if zone is None else (zone | z)
+    if zone is None or not np.any(zone):
+        raise ValueError("Tidak ada piksel zona transisi pada layer SCL yang diberikan.")
+
+    pixels = np.argwhere(zone)
+    picks = rng.choice(pixels.shape[0], size=min(n_transition, pixels.shape[0]), replace=False)
+    tr = scl_layers[0][1]
+    for r, c in pixels[picks]:
+        x = tr.a * (c + 0.5) + tr.b * (r + 0.5) + tr.c
+        y = tr.d * (c + 0.5) + tr.e * (r + 0.5) + tr.f
+        points.append(("transisi", Point(float(x), float(y))))
 
     xs, ys = [p.x for _, p in points], [p.y for _, p in points]
     lon, lat = transform(MAP_CRS, "EPSG:4326", xs, ys)
@@ -130,7 +170,7 @@ def evaluate_reference(points: pd.DataFrame, root: str | Path) -> pd.DataFrame:
             path = (Path(root) / "data/processed/segmentation" / str(year)
                     / f"sentinel2_{year}_water_mask_{method}.tif")
             if not path.is_file():
-                raise FileNotFoundError(f"{path} belum ada; jalankan notebook 03-04 dahulu.")
+                raise FileNotFoundError(f"{path} belum ada; jalankan notebook 04 dahulu.")
             with rasterio.open(path) as src:
                 xy = list(zip(used.easting_m, used.northing_m))
                 pred = np.array([v[0] for v in src.sample(xy)])

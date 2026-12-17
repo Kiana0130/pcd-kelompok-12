@@ -22,6 +22,9 @@ Gambar peta transisi memuat atribusi Copernicus untuk data 2017 dan 2026.
 - `glcm_validation.csv` — validasi matriks GLCM *from scratch* dan 6 properti Haralick terhadap `skimage.feature.graycomatrix` dan `graycoprops`.
 - `glcm_class_features.csv` — profil tekstur GLCM rata-rata lintas arah (`levels = 16`) per kelas (`land`, `coastal_sea`, `inland_water`).
 - `glcm_levels_sensitivity.csv` — hasil uji sensitivitas tingkat kuantisasi GLCM (`levels = 8, 16, 32, 64`).
+- `glcm_distance_angle_sensitivity.csv` — sensitivitas fitur GLCM terhadap jarak piksel (`1..3`) dan arah tunggal (`0°/45°/90°/135°`) per kelas.
+- `fourier_parameter_sensitivity.csv` — galat rekonstruksi deskriptor Fourier (RMSE, m) untuk `num_samples` 128/256/512 dan `K` 4–64 harmonik.
+- `transect_spacing_sensitivity.csv` — sensitivitas median pergeseran per zona terhadap jarak transek `50/100/200 m`.
 - `shoreline_contour_descriptors.csv` — panjang kontur kode rantai Freeman, deviasi DFT vs `np.fft.fft`, dan rasio energi frekuensi rendah deskriptor Fourier.
 - `shoreline_distance_summary.csv` — ringkasan statistik jarak terdekat bertanda garis pantai 2017 terhadap 2026 (`m`).
 - `shoreline_signed_distances_points.csv` — tabel jarak terdekat bertanda per titik garis pantai 2017 dalam koordinat `EPSG:32749`.

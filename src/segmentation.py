@@ -23,16 +23,16 @@ CLASS_COASTAL_SEA = 1
 CLASS_INLAND_WATER = 2
 
 DEFAULT_SEGMENTATION_CONFIG: dict[str, Any] = {
-    "primary_index": "MNDWI",
-    "otsu_nbins": 256,
-    "sauvola_window_size": 51,
-    "sauvola_k": 0.2,
-    "sauvola_r": 0.5,
-    "open_radius": 1,
+    "primary_index": "MNDWI",  # indeks air terbaik (Otsu jauh lebih stabil dari NDWI pada tambak)
+    "otsu_nbins": 256,          # histogram 256 bin (~rentang nilai float32 MNDWI [-1,1])
+    "sauvola_window_size": 51,  # ~510 m pada grid 10 m: harus lebih lebar dari satu petak tambak
+    "sauvola_k": 0.2,           # nilai baku Sauvola (Sauvola & Pietikainen, 2000)
+    "sauvola_r": 0.5,           # separuh rentang dinamis [0,1] setelah MNDWI dipetakan ke [0,1]
+    "open_radius": 1,           # uji sensitivitas morfologi: radius 1 sudah cukup hapus speckle
     "close_radius": 1,
-    "min_water_pixels": 25,
+    "min_water_pixels": 25,     # objek < 0,25 ha (2500 m2) dianggap derau
     "min_land_pixels": 25,
-    "sea_edges": ("west", "north"),
+    "sea_edges": ("west", "north"),  # laut Jawa terbuka berada di sisi barat & utara AOI
     "connectivity": 2,
     "random_seed": 42,
 }
@@ -270,6 +270,11 @@ def segment_local_adaptive_sauvola(
 
     Index values in [-1, 1] are mapped to inverted [0, 1] space so water (high index)
     corresponds to dark values below the local Sauvola threshold.
+    Parameter default mengikuti rumus asli Sauvola & Pietikainen (2000):
+    ``window_size=51`` (~510 m pada grid 10 m, lebih lebar dari satu petak tambak agar
+    statistik lokal tidak didominasi satu objek), ``k=0.2`` (nilai baku), dan ``r=0.5``
+    (separuh rentang dinamis indeks [0,1]). Sensitivitasnya diuji oleh
+    ``run_sauvola_parameter_sensitivity``.
     """
     if window_size < 3 or window_size % 2 == 0:
         raise ValueError("window_size Sauvola harus bilangan ganjil >= 3.")
@@ -480,6 +485,108 @@ def run_morphology_sensitivity(
                 "components_after": res["components_after"],
             }
         )
+    return pd.DataFrame(rows)
+
+
+def run_otsu_nbins_sensitivity(
+    index_array: np.ndarray,
+    valid_mask: np.ndarray,
+    nbins_list: Sequence[int] = (64, 128, 256, 512),
+    reference_nbins: int = 256,
+    pixel_area_m2: float = 100.0,
+) -> pd.DataFrame:
+    """Measure how Otsu threshold and water area vary with histogram bin count.
+
+    The histogram uses ``nbins`` equal-width bins; with bimodal MNDWI the threshold is
+    expected to be stable across bin counts (differences only from bin rounding).
+    """
+    valid = np.asarray(valid_mask, dtype=bool) & np.isfinite(index_array)
+    if not np.any(valid):
+        raise ValueError("Tidak ada piksel valid untuk uji sensitivitas nbins Otsu.")
+    ha_per_px = float(pixel_area_m2) / 10000.0
+    ref = otsu_threshold_from_scratch(index_array, valid_mask=valid, nbins=int(reference_nbins))
+    ref_mask = segment_global_threshold(index_array, valid, ref["threshold"])
+    rows = []
+    for nbins in nbins_list:
+        res = otsu_threshold_from_scratch(index_array, valid_mask=valid, nbins=int(nbins))
+        mask = segment_global_threshold(index_array, valid, res["threshold"])
+        inter = int(np.sum(mask & ref_mask))
+        union = int(np.sum(mask | ref_mask))
+        rows.append({
+            "nbins": int(nbins),
+            "threshold": float(res["threshold"]),
+            "delta_threshold_vs_ref": float(res["threshold"] - ref["threshold"]),
+            "water_pixels": int(np.sum(mask)),
+            "water_ha": int(np.sum(mask)) * ha_per_px,
+            "agreement_vs_ref_pct": 100.0 * float(np.mean(mask[valid] == ref_mask[valid])),
+            "iou_vs_ref": inter / union if union > 0 else 1.0,
+        })
+    return pd.DataFrame(rows)
+
+
+def run_min_object_pixels_sensitivity(
+    water_mask: np.ndarray,
+    valid_mask: np.ndarray,
+    min_pixels_list: Sequence[int] = (0, 5, 10, 25, 50),
+    open_radius: int = 1,
+    close_radius: int = 1,
+    pixel_area_m2: float = 100.0,
+) -> pd.DataFrame:
+    """Measure effect of the minimum object/land size threshold on water area and components."""
+    ha_per_px = float(pixel_area_m2) / 10000.0
+    rows = []
+    for min_px in min_pixels_list:
+        res = clean_water_mask(
+            water_mask=water_mask,
+            valid_mask=valid_mask,
+            open_radius=int(open_radius),
+            close_radius=int(close_radius),
+            min_water_pixels=int(min_px),
+            min_land_pixels=int(min_px),
+        )
+        rows.append({
+            "min_object_pixels": int(min_px),
+            "min_object_ha": int(min_px) * ha_per_px,
+            "water_pixels": res["pixels_after"],
+            "water_ha": res["pixels_after"] * ha_per_px,
+            "pixels_changed": res["pixels_changed"],
+            "components_after": res["components_after"],
+        })
+    return pd.DataFrame(rows)
+
+
+def run_sauvola_parameter_sensitivity(
+    index_array: np.ndarray,
+    valid_mask: np.ndarray,
+    reference_mask: np.ndarray,
+    window_sizes: Sequence[int] = (31, 51, 71, 101),
+    k_values: Sequence[float] = (0.1, 0.2, 0.3),
+    r: float = 0.5,
+    pixel_area_m2: float = 100.0,
+) -> pd.DataFrame:
+    """Measure Sauvola sensitivity to ``window_size`` and ``k`` against the Otsu reference mask."""
+    valid = np.asarray(valid_mask, dtype=bool) & np.isfinite(index_array)
+    ref = np.asarray(reference_mask, dtype=bool)
+    ha_per_px = float(pixel_area_m2) / 10000.0
+    rows = []
+    for window_size in window_sizes:
+        for k in k_values:
+            mask, _ = segment_local_adaptive_sauvola(
+                index_array, valid_mask=valid, window_size=int(window_size), k=float(k), r=float(r)
+            )
+            inter = int(np.sum(mask & ref))
+            union = int(np.sum(mask | ref))
+            rows.append(
+                {
+                    "window_size": int(window_size),
+                    "k": float(k),
+                    "r": float(r),
+                    "water_pixels": int(np.sum(mask)),
+                    "water_ha": int(np.sum(mask)) * ha_per_px,
+                    "agreement_pct": 100.0 * float(np.mean(mask[valid] == ref[valid])),
+                    "iou_vs_otsu": inter / union if union > 0 else 1.0,
+                }
+            )
     return pd.DataFrame(rows)
 
 
